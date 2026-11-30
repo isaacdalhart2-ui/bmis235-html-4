@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lock In | Movement Breaks</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2746%27 fill=%27%23c8102e%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2752%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Lock<span>In</span></a>
+      <nav aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="focus-session.html">Focus Session</a></li>
+          <li><a href="cs-quiz.html">CS Quiz</a></li>
+          <li><a href="movement-breaks.html" aria-current="page">Movement Breaks</a></li>
+          <li><a href="progress-log.html">Progress Log</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Movement Breaks</h1>
+    <p class="lede">A break that isn't TikTok. Every Focus Session ends with one of these automatically. Use this page when you need a reset in the middle of homework.</p>
+
+    <section class="card">
+      <span class="section-label">Your break</span>
+      <div class="move-name" id="move-name">Ready?</div>
+      <p class="move-how" id="move-how">Hit start and you'll get a random exercise with a timer. Leave the phone where it is.</p>
+      <div class="timer" id="break-timer">00:00</div>
+      <div class="progress green"><div id="break-bar"></div></div>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn" id="start">Start a break</button>
+        <button class="btn ghost hidden" id="swap">Different exercise</button>
+        <button class="btn ghost hidden" id="stop">Stop</button>
+      </div>
+      <p class="note" id="done-msg" style="text-align:center"></p>
+    </section>
+
+    <section class="card">
+      <h2>Every exercise in the rotation</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Exercise</th><th>How</th><th>Time</th></tr></thead>
+          <tbody id="move-list"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Lock In · Isaac Dalhart (idalhart) · BMIS 235 HTML-4</p>
+  </footer>
+
+  <script src="js/moves.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    $("move-list").innerHTML = MOVES.map(m =>
+      `<tr><td><strong>${m.name}</strong></td><td>${m.how}</td><td>${fmtClock(m.seconds)}</td></tr>`).join("");
+
+    let stop = null, current = null;
+    function startBreak(exclude) {
+      current = pickMove(exclude);
+      $("move-name").textContent = current.name;
+      $("move-how").textContent = current.how;
+      $("done-msg").textContent = "";
+      $("start").classList.add("hidden");
+      $("swap").classList.remove("hidden");
+      $("stop").classList.remove("hidden");
+      if (stop) stop();
+      stop = runCountdown(current.seconds,
+        (left, total) => {
+          $("break-timer").textContent = fmtClock(left);
+          $("break-bar").style.width = Math.min(100, 100 * (1 - left / total)) + "%";
+        },
+        () => {
+          $("done-msg").textContent = "Done. Back to studying.";
+          reset();
+        });
+    }
+    function reset() {
+      $("start").classList.remove("hidden");
+      $("start").textContent = "Another break";
+      $("swap").classList.add("hidden");
+      $("stop").classList.add("hidden");
+    }
+    $("start").addEventListener("click", () => startBreak());
+    $("swap").addEventListener("click", () => startBreak(current && current.name));
+    $("stop").addEventListener("click", () => { if (stop) stop(); reset(); });
+  </script>
+</body>
+</html>

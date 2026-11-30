@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lock In | CS Quiz</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2746%27 fill=%27%23c8102e%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2752%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Lock<span>In</span></a>
+      <nav aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="focus-session.html">Focus Session</a></li>
+          <li><a href="cs-quiz.html" aria-current="page">CS Quiz</a></li>
+          <li><a href="movement-breaks.html">Movement Breaks</a></li>
+          <li><a href="progress-log.html">Progress Log</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>CS 121 Quiz</h1>
+    <p class="lede">Mostly "what does this print?" questions, built from the CS 121 code-along examples. Topics you miss come up more often next time.</p>
+
+    <section id="setup" class="card">
+      <h2>Set up a round</h2>
+      <div class="field-row">
+        <div class="field">
+          <label for="topic">Topic</label>
+          <select id="topic"></select>
+        </div>
+        <div class="field">
+          <label for="count">Questions</label>
+          <select id="count">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+          </select>
+        </div>
+        <button class="btn" id="go">Start</button>
+      </div>
+      <p class="note" id="bank-note"></p>
+    </section>
+
+    <section id="play" class="card hidden">
+      <div class="progress"><div id="q-bar"></div></div>
+      <div id="q-box"></div>
+      <div class="btn-row">
+        <button class="btn hidden" id="next">Next</button>
+        <button class="btn ghost" id="quit">End round</button>
+      </div>
+    </section>
+
+    <section id="result" class="card hidden">
+      <span class="section-label">Round complete</span>
+      <h2 id="score-title"></h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Topic</th><th>Right</th><th>Missed</th></tr></thead>
+          <tbody id="topic-rows"></tbody>
+        </table>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="retry-missed">Retry the ones I missed</button>
+        <button class="btn secondary" id="again">New round</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Lock In · Isaac Dalhart (idalhart) · BMIS 235 HTML-4</p>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/quizui.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const topics = [...new Set(QUESTIONS.map(q => q.topic))];
+    $("topic").innerHTML = ["All", ...topics].map(t => {
+      const n = t === "All" ? QUESTIONS.length : QUESTIONS.filter(q => q.topic === t).length;
+      return `<option value="${t}">${t === "All" ? "All topics" : t} (${n})</option>`;
+    }).join("");
+    $("bank-note").textContent = `${QUESTIONS.length} questions across ${topics.length} topics. Every "what does this print?" answer was checked by running the code in Python.`;
+
+    let qs = [], i = 0, results = [], missed = [];
+
+    function start(list) {
+      qs = list; i = 0; results = []; missed = [];
+      $("setup").classList.add("hidden");
+      $("result").classList.add("hidden");
+      $("play").classList.remove("hidden");
+      ask();
+    }
+
+    function ask() {
+      $("next").classList.add("hidden");
+      $("q-bar").style.width = (100 * i / qs.length) + "%";
+      const q = qs[i];
+      renderQuestion($("q-box"), q, `Question ${i + 1} of ${qs.length}`, ok => {
+        results.push({ topic: q.topic, ok });
+        if (!ok) missed.push(q);
+        $("next").textContent = i < qs.length - 1 ? "Next" : "See results";
+        $("next").classList.remove("hidden");
+      });
+    }
+
+    function finish() {
+      $("play").classList.add("hidden");
+      if (!results.length) { $("setup").classList.remove("hidden"); return; }
+      saveQuizResult(results);
+      const right = results.filter(r => r.ok).length;
+      const pct = Math.round(100 * right / results.length);
+      $("score-title").textContent = `${right} of ${results.length} (${pct}%)`;
+      const by = {};
+      results.forEach(r => { by[r.topic] = by[r.topic] || [0, 0]; r.ok ? by[r.topic][0]++ : by[r.topic][1]++; });
+      $("topic-rows").innerHTML = Object.entries(by)
+        .sort((a, b) => b[1][1] - a[1][1])
+        .map(([t, [r, m]]) => `<tr><td>${t}</td><td>${r}</td><td${m ? ' style="color:var(--red);font-weight:700"' : ""}>${m}</td></tr>`)
+        .join("");
+      $("retry-missed").classList.toggle("hidden", missed.length === 0);
+      $("result").classList.remove("hidden");
+      $("setup").classList.remove("hidden");
+    }
+
+    $("go").addEventListener("click", () => start(pickQuestions(Number($("count").value), $("topic").value)));
+    $("next").addEventListener("click", () => { i++; i < qs.length ? ask() : finish(); });
+    $("quit").addEventListener("click", finish);
+    $("again").addEventListener("click", () => { $("result").classList.add("hidden"); $("setup").classList.remove("hidden"); });
+    $("retry-missed").addEventListener("click", () => start(shuffle(missed)));
+  </script>
+</body>
+</html>

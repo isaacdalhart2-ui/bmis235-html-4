@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lock In | Focus Session</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2746%27 fill=%27%23c8102e%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2752%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Lock<span>In</span></a>
+      <nav aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="focus-session.html" aria-current="page">Focus Session</a></li>
+          <li><a href="cs-quiz.html">CS Quiz</a></li>
+          <li><a href="movement-breaks.html">Movement Breaks</a></li>
+          <li><a href="progress-log.html">Progress Log</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Focus Session</h1>
+    <p class="lede">Phone away first. Then focus until the timer ends, answer 3 CS questions, and take a movement break.</p>
+
+    <!-- STEP 1: CHECK IN -->
+    <section id="step-setup" class="card">
+      <span class="section-label">Step 1 · Check in</span>
+      <h2>What are you studying?</h2>
+      <div class="choice-row" id="subject-chips">
+        <button class="chip" data-v="CS 121" aria-pressed="true">CS 121</button>
+        <button class="chip" data-v="Econ" aria-pressed="false">Econ</button>
+        <button class="chip" data-v="Other" aria-pressed="false">Other class</button>
+      </div>
+
+      <h2 style="margin-top:1.4rem">How long?</h2>
+      <div class="choice-row" id="length-chips">
+        <button class="chip" data-v="25" aria-pressed="false">25 min</button>
+        <button class="chip" data-v="45" aria-pressed="true">45 min</button>
+        <button class="chip" data-v="60" aria-pressed="false">60 min</button>
+      </div>
+
+      <h2 style="margin-top:1.4rem">Phone check</h2>
+      <p class="note" style="margin-top:0">The timer stays locked until every box is checked. Be honest. The log only helps if it's true.</p>
+      <ul class="checklist" id="checklist">
+        <li><label><input type="checkbox"> My phone is face-down in another room (or zipped in my bag across the room).</label></li>
+        <li><label><input type="checkbox"> TikTok and every other app are closed.</label></li>
+        <li><label><input type="checkbox"> My phone is on Do Not Disturb.</label></li>
+        <li><label><input type="checkbox"> I know exactly what I'm working on for this block.</label></li>
+      </ul>
+
+      <div class="btn-row">
+        <button class="btn" id="start-btn" disabled>Lock in and start</button>
+      </div>
+      <p class="note" id="week-note"></p>
+    </section>
+
+    <!-- STEP 2: TIMER -->
+    <section id="step-timer" class="card hidden">
+      <span class="section-label">Step 2 · Focus</span>
+      <p class="timer-sub" id="timer-subject"></p>
+      <div class="timer" id="timer" aria-live="off">45:00</div>
+      <div class="progress"><div id="timer-bar"></div></div>
+
+      <div id="left-banner" class="feedback hidden" role="status">
+        <strong class="no">You left this tab.</strong> That's logged. Back to work.
+      </div>
+
+      <div class="stat-row" style="margin-top:1rem">
+        <div class="stat"><div class="num" id="tab-leaves">0</div><div class="lbl">times you left this tab</div></div>
+        <div class="stat"><div class="num" id="pickups">0</div><div class="lbl">phone pickups this block</div></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn secondary" id="pickup-btn">I grabbed my phone</button>
+        <button class="btn ghost" id="end-btn">End early</button>
+      </div>
+      <div id="end-confirm" class="feedback hidden">
+        <p style="margin-top:0"><strong>End this block early?</strong> It still counts the minutes you did, but it won't count toward your streak.</p>
+        <div class="btn-row" style="margin-top:.5rem">
+          <button class="btn" id="end-yes">Yes, end it</button>
+          <button class="btn ghost" id="end-no">Keep going</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: QUIZ -->
+    <section id="step-quiz" class="card hidden">
+      <span class="section-label">Step 3 · Quick CS check</span>
+      <h2 id="quiz-title">3 questions before your break</h2>
+      <div id="quiz-box"></div>
+      <div class="btn-row">
+        <button class="btn hidden" id="quiz-next">Next question</button>
+        <button class="btn ghost" id="quiz-skip">Skip to break</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: MOVEMENT BREAK -->
+    <section id="step-break" class="card hidden">
+      <span class="section-label">Step 4 · Movement break</span>
+      <p class="timer-sub">Phone stays where it is.</p>
+      <div class="move-name" id="move-name"></div>
+      <p class="move-how" id="move-how"></p>
+      <div class="timer" id="break-timer">00:00</div>
+      <div class="progress green"><div id="break-bar"></div></div>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn ghost" id="move-swap">Different exercise</button>
+        <button class="btn ghost" id="break-skip">I finished it</button>
+      </div>
+    </section>
+
+    <!-- STEP 5: DONE -->
+    <section id="step-done" class="card hidden">
+      <span class="section-label">Block complete</span>
+      <h2 id="done-title">Nice work.</h2>
+      <div class="stat-row">
+        <div class="stat"><div class="num" id="done-block"></div><div class="lbl">focused this block</div></div>
+        <div class="stat"><div class="num" id="done-week"></div><div class="lbl">this week (goal: <span id="done-goal"></span>)</div></div>
+        <div class="stat"><div class="num" id="done-streak"></div><div class="lbl">day streak</div></div>
+      </div>
+      <div class="progress green"><div id="done-bar"></div></div>
+      <div class="btn-row">
+        <button class="btn" id="again-btn">Start another block</button>
+        <a class="btn secondary" href="progress-log.html">See my progress</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Lock In · Isaac Dalhart (idalhart) · BMIS 235 HTML-4</p>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/quizui.js"></script>
+  <script src="js/moves.js"></script>
+  <script>
+    // ?test=1 makes each "minute" last 1 second, for checking the flow quickly
+    const TEST = new URLSearchParams(location.search).has("test");
+    const MIN = TEST ? 1000 : 60000;
+
+    const $ = id => document.getElementById(id);
+    const steps = ["setup", "timer", "quiz", "break", "done"];
+    function show(step) {
+      steps.forEach(s => $("step-" + s).classList.toggle("hidden", s !== step));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ---------- Step 1: chips + checklist ----------
+    function chipGroup(id) {
+      const group = $(id);
+      group.addEventListener("click", e => {
+        const chip = e.target.closest(".chip");
+        if (!chip) return;
+        group.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === chip));
+      });
+      return () => group.querySelector('.chip[aria-pressed="true"]').dataset.v;
+    }
+    const getSubject = chipGroup("subject-chips");
+    const getLength = chipGroup("length-chips");
+
+    const boxes = [...document.querySelectorAll("#checklist input")];
+    boxes.forEach(b => b.addEventListener("change", () => {
+      $("start-btn").disabled = !boxes.every(x => x.checked);
+    }));
+
+    function weekNote() {
+      const d = Store.load();
+      const mins = Store.weekMinutes(d);
+      $("week-note").textContent = `This week so far: ${Store.fmtMin(mins)} of your ${d.settings.weeklyGoalHours}-hour goal.`;
+    }
+    weekNote();
+
+    // ---------- Step 2: timer ----------
+    let timerLoop = null;
+
+    function startSession() {
+      const planned = Number(getLength());
+      const now = Date.now();
+      Store.update(d => {
+        d.active = { id: now, start: now, endsAt: now + planned * MIN, plannedMin: planned,
+                     subject: getSubject(), tabLeaves: 0, pickups: 0 };
+      });
+      runTimer();
+    }
+
+    function runTimer() {
+      const a = Store.load().active;
+      if (!a) return show("setup");
+      show("timer");
+      $("timer-subject").textContent = `Studying ${a.subject} · ${a.plannedMin}-minute block`;
+      $("tab-leaves").textContent = a.tabLeaves;
+      $("pickups").textContent = a.pickups;
+      clearInterval(timerLoop);
+      const tick = () => {
+        const cur = Store.load().active;
+        if (!cur) return clearInterval(timerLoop);
+        const left = (cur.endsAt - Date.now()) / (TEST ? 1000 / 60 : 1000);
+        $("timer").textContent = fmtClock(left);
+        const total = cur.plannedMin * 60;
+        $("timer-bar").style.width = Math.min(100, 100 * (1 - left / total)) + "%";
+        document.title = `${fmtClock(left)} · Lock In`;
+        if (left <= 0) {
+          clearInterval(timerLoop);
+          beep();
+          finishSession(true);
+        }
+      };
+      tick();
+      timerLoop = setInterval(tick, 250);
+    }
+
+    function finishSession(completed) {
+      const a = Store.load().active;
+      if (!a) return;
+      const end = Math.min(Date.now(), a.endsAt);
+      const focusedMin = completed ? a.plannedMin : Math.max(0, (end - a.start) / MIN);
+      Store.update(d => {
+        d.sessions.push({ id: a.id, start: a.start, end, plannedMin: a.plannedMin, focusedMin,
+                          subject: a.subject, completed, tabLeaves: a.tabLeaves, pickups: a.pickups });
+        d.active = null;
+      });
+      document.title = "Lock In | Focus Session";
+      lastSession = { focusedMin, completed, subject: a.subject };
+      if (completed) startQuiz(); else showDone();
+    }
+
+    // Count leaving the tab while the timer runs
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden" && Store.load().active) {
+        Store.update(d => { d.active.tabLeaves++; });
+      } else if (document.visibilityState === "visible" && Store.load().active) {
+        $("tab-leaves").textContent = Store.load().active.tabLeaves;
+        if (Store.load().active.tabLeaves > 0) $("left-banner").classList.remove("hidden");
+      }
+    });
+
+    $("pickup-btn").addEventListener("click", () => {
+      const d = Store.update(d => { if (d.active) d.active.pickups++; });
+      if (d.active) $("pickups").textContent = d.active.pickups;
+    });
+    $("end-btn").addEventListener("click", () => $("end-confirm").classList.remove("hidden"));
+    $("end-no").addEventListener("click", () => $("end-confirm").classList.add("hidden"));
+    $("end-yes").addEventListener("click", () => {
+      $("end-confirm").classList.add("hidden");
+      clearInterval(timerLoop);
+      finishSession(false);
+    });
+    $("start-btn").addEventListener("click", startSession);
+
+    // ---------- Step 3: quiz ----------
+    let lastSession = null;
+    let quizQs = [], quizI = 0, quizResults = [];
+
+    function startQuiz() {
+      quizQs = pickQuestions(3);
+      quizI = 0;
+      quizResults = [];
+      $("quiz-title").textContent = lastSession.subject === "CS 121"
+        ? "3 questions before your break"
+        : "3 CS questions before your break (keeps CS fresh even on other days)";
+      show("quiz");
+      nextQuestion();
+    }
+    function nextQuestion() {
+      $("quiz-next").classList.add("hidden");
+      const q = quizQs[quizI];
+      renderQuestion($("quiz-box"), q, `Question ${quizI + 1} of ${quizQs.length}`, ok => {
+        quizResults.push({ topic: q.topic, ok });
+        $("quiz-next").textContent = quizI < quizQs.length - 1 ? "Next question" : "Go to break";
+        $("quiz-next").classList.remove("hidden");
+      });
+    }
+    $("quiz-next").addEventListener("click", () => {
+      quizI++;
+      if (quizI < quizQs.length) nextQuestion();
+      else { saveQuizResult(quizResults); startBreak(); }
+    });
+    $("quiz-skip").addEventListener("click", () => {
+      if (quizResults.length) saveQuizResult(quizResults);
+      startBreak();
+    });
+
+    // ---------- Step 4: break ----------
+    let stopBreak = null, currentMove = null;
+    function startBreak(exclude) {
+      show("break");
+      currentMove = pickMove(exclude);
+      $("move-name").textContent = currentMove.name;
+      $("move-how").textContent = currentMove.how;
+      if (stopBreak) stopBreak();
+      const secs = TEST ? 3 : currentMove.seconds;
+      stopBreak = runCountdown(secs,
+        (left, total) => {
+          $("break-timer").textContent = fmtClock(left);
+          $("break-bar").style.width = Math.min(100, 100 * (1 - left / total)) + "%";
+        },
+        showDone);
+    }
+    $("move-swap").addEventListener("click", () => startBreak(currentMove && currentMove.name));
+    $("break-skip").addEventListener("click", () => { if (stopBreak) stopBreak(); showDone(); });
+
+    // ---------- Step 5: done ----------
+    function showDone() {
+      const d = Store.load();
+      const week = Store.weekMinutes(d);
+      const goal = d.settings.weeklyGoalHours * 60;
+      $("done-title").textContent = lastSession && lastSession.completed
+        ? "Block complete. Nice work."
+        : "Block ended early. The minutes still count.";
+      $("done-block").textContent = Store.fmtMin(lastSession ? lastSession.focusedMin : 0);
+      $("done-week").textContent = Store.fmtMin(week);
+      $("done-goal").textContent = d.settings.weeklyGoalHours + "h";
+      $("done-streak").textContent = Store.streak(d);
+      $("done-bar").style.width = Math.min(100, 100 * week / goal) + "%";
+      show("done");
+    }
+    $("again-btn").addEventListener("click", () => {
+      boxes.forEach(b => (b.checked = false));
+      $("start-btn").disabled = true;
+      $("left-banner").classList.add("hidden");
+      weekNote();
+      show("setup");
+    });
+
+    // Resume a session if the page was refreshed mid-block
+    if (Store.load().active) runTimer();
+  </script>
+</body>
+</html>

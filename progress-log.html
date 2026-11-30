@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lock In | Progress Log</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2746%27 fill=%27%23c8102e%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2752%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Lock<span>In</span></a>
+      <nav aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="focus-session.html">Focus Session</a></li>
+          <li><a href="cs-quiz.html">CS Quiz</a></li>
+          <li><a href="movement-breaks.html">Movement Breaks</a></li>
+          <li><a href="progress-log.html" aria-current="page">Progress Log</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Progress Log</h1>
+    <p class="lede">The proof. Focus sessions and quiz scores log themselves. Enter your screen time and pickups from your phone's Screen Time report once a day.</p>
+
+    <!-- THIS WEEK -->
+    <section class="card">
+      <span class="section-label">This week (Mon to Sun)</span>
+      <h2>Focused studying</h2>
+      <div class="stat-row">
+        <div class="stat"><div class="num" id="w-hours"></div><div class="lbl">of <span id="w-goal"></span> goal</div></div>
+        <div class="stat"><div class="num" id="w-sessions"></div><div class="lbl">sessions this week</div></div>
+        <div class="stat"><div class="num" id="w-streak"></div><div class="lbl">day streak</div></div>
+        <div class="stat"><div class="num" id="w-quiz"></div><div class="lbl">CS quiz average this week</div></div>
+      </div>
+      <div class="progress green"><div id="w-bar"></div></div>
+    </section>
+
+    <!-- PHONE CHECK-IN -->
+    <section class="card">
+      <span class="section-label">Daily phone check-in</span>
+      <h2>Screen time and pickups</h2>
+      <p class="note" style="margin-top:0">On iPhone: Settings → Screen Time → See All App &amp; Website Activity → Day. Enter yesterday's full day if today isn't over yet.</p>
+      <form id="checkin-form" class="field-row">
+        <div class="field">
+          <label for="c-date">Date</label>
+          <input type="date" id="c-date" required>
+        </div>
+        <div class="field">
+          <label for="c-hours">Screen time (hours)</label>
+          <input type="number" id="c-hours" min="0" max="24" step="0.1" required style="width:9rem">
+        </div>
+        <div class="field">
+          <label for="c-pickups">Pickups</label>
+          <input type="number" id="c-pickups" min="0" max="2000" step="1" required style="width:8rem">
+        </div>
+        <button class="btn" type="submit">Save</button>
+      </form>
+      <p class="note" id="c-saved" aria-live="polite"></p>
+
+      <div class="stat-row" style="margin-top:1rem">
+        <div class="stat"><div class="num" id="avg-hours">–</div><div class="lbl">avg screen time, last 7 entries (target <span id="t-hours"></span>h, was 6h)</div></div>
+        <div class="stat"><div class="num" id="avg-pickups">–</div><div class="lbl">avg pickups, last 7 entries (target <span id="t-pickups"></span>, was 180)</div></div>
+      </div>
+
+      <div id="chart" style="margin-top:1rem"></div>
+
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Date</th><th>Screen time</th><th>Pickups</th><th></th></tr></thead>
+          <tbody id="checkin-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SESSIONS -->
+    <section class="card">
+      <span class="section-label">History</span>
+      <h2>Focus sessions</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>When</th><th>Class</th><th>Focused</th><th>Finished?</th><th>Left tab</th><th>Phone</th><th></th></tr></thead>
+          <tbody id="session-rows"></tbody>
+        </table>
+      </div>
+
+      <h2 style="margin-top:1.5rem">CS quiz scores</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>When</th><th>Score</th><th>Weakest topic</th></tr></thead>
+          <tbody id="quiz-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="card">
+      <span class="section-label">Settings</span>
+      <h2>Targets and data</h2>
+      <form id="settings-form" class="field-row">
+        <div class="field">
+          <label for="s-goal">Focused hours per week</label>
+          <input type="number" id="s-goal" min="1" max="60" step="0.5" style="width:8rem">
+        </div>
+        <div class="field">
+          <label for="s-screen">Screen time target (hours/day)</label>
+          <input type="number" id="s-screen" min="0" max="24" step="0.1" style="width:8rem">
+        </div>
+        <div class="field">
+          <label for="s-pickups">Pickup target (per day)</label>
+          <input type="number" id="s-pickups" min="0" max="2000" step="1" style="width:8rem">
+        </div>
+        <button class="btn secondary" type="submit">Save targets</button>
+      </form>
+      <p class="note">Your data is saved in this browser on this device only. Download a copy before switching computers or clearing your browser.</p>
+      <div class="btn-row">
+        <button class="btn ghost" id="export">Download my data (CSV)</button>
+        <button class="btn ghost" id="reset">Erase all data</button>
+      </div>
+      <div id="reset-confirm" class="feedback hidden">
+        <p style="margin-top:0"><strong>Erase every session, quiz and check-in?</strong> This can't be undone.</p>
+        <div class="btn-row" style="margin-top:.5rem">
+          <button class="btn" id="reset-yes">Yes, erase it</button>
+          <button class="btn ghost" id="reset-no">Cancel</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Lock In · Isaac Dalhart (idalhart) · BMIS 235 HTML-4</p>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const BASELINE = { hours: 6, pickups: 180 }; // from the problem statement
+
+    function render() {
+      const d = Store.load();
+      const s = d.settings;
+
+      // ---- week ----
+      const mins = Store.weekMinutes(d);
+      const ws = Store.weekStart().getTime();
+      const weekSessions = d.sessions.filter(x => x.start >= ws);
+      const weekQuiz = d.quizzes.filter(q => q.date >= ws);
+      $("w-hours").textContent = Store.fmtMin(mins);
+      $("w-hours").className = "num " + (mins >= s.weeklyGoalHours * 60 ? "good" : "");
+      $("w-goal").textContent = s.weeklyGoalHours + "h";
+      $("w-sessions").textContent = weekSessions.length;
+      $("w-streak").textContent = Store.streak(d);
+      const qc = weekQuiz.reduce((a, q) => a + q.correct, 0), qt = weekQuiz.reduce((a, q) => a + q.total, 0);
+      $("w-quiz").textContent = qt ? Math.round(100 * qc / qt) + "%" : "–";
+      $("w-bar").style.width = Math.min(100, 100 * mins / (s.weeklyGoalHours * 60)) + "%";
+
+      // ---- check-ins ----
+      $("t-hours").textContent = s.screenTarget;
+      $("t-pickups").textContent = s.pickupTarget;
+      const checkins = d.checkins.slice().sort((a, b) => b.date.localeCompare(a.date));
+      const last7 = checkins.slice(0, 7);
+      if (last7.length) {
+        const ah = last7.reduce((a, c) => a + c.screenHours, 0) / last7.length;
+        const ap = last7.reduce((a, c) => a + c.pickups, 0) / last7.length;
+        $("avg-hours").textContent = ah.toFixed(1) + "h";
+        $("avg-hours").className = "num " + (ah <= s.screenTarget ? "good" : "bad");
+        $("avg-pickups").textContent = Math.round(ap);
+        $("avg-pickups").className = "num " + (ap <= s.pickupTarget ? "good" : "bad");
+      } else {
+        $("avg-hours").textContent = "–"; $("avg-pickups").textContent = "–";
+      }
+      $("checkin-rows").innerHTML = checkins.length ? checkins.map(c => `
+        <tr>
+          <td>${c.date}</td>
+          <td style="color:var(${c.screenHours <= s.screenTarget ? "--green" : "--red"});font-weight:700">${c.screenHours}h</td>
+          <td style="color:var(${c.pickups <= s.pickupTarget ? "--green" : "--red"});font-weight:700">${c.pickups}</td>
+          <td><button class="btn ghost" style="padding:.2rem .7rem" data-del-checkin="${c.date}">Delete</button></td>
+        </tr>`).join("") : `<tr><td colspan="4" class="note">No check-ins yet.</td></tr>`;
+      drawChart(checkins.slice(0, 14).reverse(), s);
+
+      // ---- sessions ----
+      const sessions = d.sessions.slice().sort((a, b) => b.start - a.start).slice(0, 30);
+      $("session-rows").innerHTML = sessions.length ? sessions.map(x => `
+        <tr>
+          <td>${new Date(x.start).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</td>
+          <td>${x.subject}</td>
+          <td>${Store.fmtMin(x.focusedMin)}</td>
+          <td>${x.completed ? "Yes" : "Ended early"}</td>
+          <td>${x.tabLeaves}</td>
+          <td>${x.pickups}</td>
+          <td><button class="btn ghost" style="padding:.2rem .7rem" data-del-session="${x.id}">Delete</button></td>
+        </tr>`).join("") : `<tr><td colspan="7" class="note">No sessions yet. <a href="focus-session.html">Start one.</a></td></tr>`;
+
+      // ---- quizzes ----
+      const quizzes = d.quizzes.slice().sort((a, b) => b.date - a.date).slice(0, 15);
+      $("quiz-rows").innerHTML = quizzes.length ? quizzes.map(q => {
+        const weakest = Object.entries(q.topics || {})
+          .filter(([, [r, t]]) => r < t)
+          .sort((a, b) => (a[1][0] / a[1][1]) - (b[1][0] / b[1][1]))[0];
+        return `<tr>
+          <td>${new Date(q.date).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</td>
+          <td>${q.correct} / ${q.total}</td>
+          <td>${weakest ? weakest[0] : "None missed"}</td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="3" class="note">No quizzes yet. <a href="cs-quiz.html">Take one.</a></td></tr>`;
+
+      // ---- settings ----
+      $("s-goal").value = s.weeklyGoalHours;
+      $("s-screen").value = s.screenTarget;
+      $("s-pickups").value = s.pickupTarget;
+    }
+
+    // Simple bar chart of screen time per day, with target and baseline lines
+    function drawChart(rows, s) {
+      if (rows.length < 2) { $("chart").innerHTML = ""; return; }
+      const W = 640, H = 200, pad = { l: 34, r: 10, t: 14, b: 26 };
+      const max = Math.max(BASELINE.hours + 1, ...rows.map(r => r.screenHours));
+      const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+      const bw = iw / rows.length;
+      const y = v => pad.t + ih - (v / max) * ih;
+      const bars = rows.map((r, i) => {
+        const x = pad.l + i * bw + bw * 0.15;
+        const ok = r.screenHours <= s.screenTarget;
+        return `<rect x="${x}" y="${y(r.screenHours)}" width="${bw * 0.7}" height="${pad.t + ih - y(r.screenHours)}" rx="3" fill="${ok ? "#1f8a4c" : "#c8102e"}"><title>${r.date}: ${r.screenHours}h</title></rect>
+                <text x="${x + bw * 0.35}" y="${H - 8}" font-size="11" text-anchor="middle" fill="#5b6475">${r.date.slice(5)}</text>`;
+      }).join("");
+      const line = (v, color, label) => `
+        <line x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="${color}" stroke-dasharray="5 4" stroke-width="1.5"/>
+        <text x="${W - pad.r}" y="${y(v) - 4}" font-size="11" text-anchor="end" fill="${color}">${label}</text>`;
+      $("chart").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Screen time per day compared to target">
+          <text x="${pad.l - 6}" y="${y(0)}" font-size="11" text-anchor="end" fill="#5b6475">0h</text>
+          <text x="${pad.l - 6}" y="${y(max) + 10}" font-size="11" text-anchor="end" fill="#5b6475">${Math.round(max)}h</text>
+          ${bars}
+          ${line(BASELINE.hours, "#5b6475", "before: " + BASELINE.hours + "h")}
+          ${line(s.screenTarget, "#1f8a4c", "target: " + s.screenTarget + "h")}
+        </svg>`;
+    }
+
+    // ---- events ----
+    $("c-date").value = Store.dayKey(new Date());
+    $("checkin-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const date = $("c-date").value;
+      const entry = { date, screenHours: Number($("c-hours").value), pickups: Number($("c-pickups").value) };
+      Store.update(d => {
+        d.checkins = d.checkins.filter(c => c.date !== date);
+        d.checkins.push(entry);
+      });
+      $("c-saved").textContent = `Saved ${date}.`;
+      $("c-hours").value = ""; $("c-pickups").value = "";
+      render();
+    });
+
+    document.addEventListener("click", e => {
+      const ci = e.target.dataset.delCheckin;
+      const si = e.target.dataset.delSession;
+      if (ci) { Store.update(d => { d.checkins = d.checkins.filter(c => c.date !== ci); }); render(); }
+      if (si) { Store.update(d => { d.sessions = d.sessions.filter(x => String(x.id) !== si); }); render(); }
+    });
+
+    $("settings-form").addEventListener("submit", e => {
+      e.preventDefault();
+      Store.update(d => {
+        d.settings.weeklyGoalHours = Number($("s-goal").value) || 7;
+        d.settings.screenTarget = Number($("s-screen").value) || 5;
+        d.settings.pickupTarget = Number($("s-pickups").value) || 100;
+      });
+      render();
+    });
+
+    $("export").addEventListener("click", () => {
+      const blob = new Blob([Store.toCSV(Store.load())], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `lockin-data-${Store.dayKey(new Date())}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+    $("reset").addEventListener("click", () => $("reset-confirm").classList.remove("hidden"));
+    $("reset-no").addEventListener("click", () => $("reset-confirm").classList.add("hidden"));
+    $("reset-yes").addEventListener("click", () => {
+      Store.save({ settings: Store.load().settings, sessions: [], quizzes: [], checkins: [], active: null });
+      $("reset-confirm").classList.add("hidden");
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
