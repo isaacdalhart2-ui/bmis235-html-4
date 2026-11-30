@@ -12,7 +12,8 @@ const QUESTIONS = [
    "3 1 2.5"
   ],
   "answer": 0,
-  "why": "// is integer division (2), % is the remainder (1), and / is normal division (2.5)."
+  "why": "// is integer division (2), % is the remainder (1), and / is normal division (2.5).",
+  "hint": "There are three different division operators here: one gives a whole number, one gives the remainder, and one gives a decimal."
  },
  {
   "kind": "output",
@@ -26,7 +27,8 @@ const QUESTIONS = [
    "22"
   ],
   "answer": 0,
-  "why": "PEMDAS: exponent first (2 ** 3 = 8), then multiply (4 * 2 = 8), then add: 16."
+  "why": "PEMDAS: exponent first (2 ** 3 = 8), then multiply (4 * 2 = 8), then add: 16.",
+  "hint": "Remember PEMDAS. Which goes first, ** or *?"
  },
  {
   "kind": "output",
@@ -40,7 +42,8 @@ const QUESTIONS = [
    "5"
   ],
   "answer": 0,
-  "why": "x starts at 7, x -= 2 makes it 5, x *= 3 makes it 15."
+  "why": "x starts at 7, x -= 2 makes it 5, x *= 3 makes it 15.",
+  "hint": "Go one line at a time and write down what x is after each line."
  },
  {
   "kind": "output",
@@ -54,7 +57,8 @@ const QUESTIONS = [
    "5 5 5"
   ],
   "answer": 0,
-  "why": "x is a string, so * is string repetition, not math. You'd need int(x) to get 15."
+  "why": "x is a string, so * is string repetition, not math. You'd need int(x) to get 15.",
+  "hint": "Look at the quotes around 5. What type is x?"
  },
  {
   "kind": "output",
@@ -68,7 +72,8 @@ const QUESTIONS = [
    "<class 'double'>"
   ],
   "answer": 0,
-  "why": "A number with a decimal part is a float. Python has no 'double' type."
+  "why": "A number with a decimal part is a float. Python has no 'double' type.",
+  "hint": "Does 5.7 have a decimal part? What does Python call numbers like that?"
  },
  {
   "kind": "output",
@@ -82,7 +87,8 @@ const QUESTIONS = [
    "a-b-c-"
   ],
   "answer": 0,
-  "why": "sep replaces the default space between items. It isn't added after the last one."
+  "why": "sep replaces the default space between items. It isn't added after the last one.",
+  "hint": "sep goes between items. Does it also go after the last one?"
  },
  {
   "kind": "output",
@@ -96,7 +102,8 @@ const QUESTIONS = [
    "y"
   ],
   "answer": 0,
-  "why": "end=\"\" stops print from adding a newline, so the next print continues on the same line."
+  "why": "end=\"\" stops print from adding a newline, so the next print continues on the same line.",
+  "hint": "Normally print() ends with a newline. What does end=\"\" change?"
  },
  {
   "kind": "output",
@@ -110,7 +117,8 @@ const QUESTIONS = [
    "3"
   ],
   "answer": 0,
-  "why": "round(value, 2) rounds to 2 decimal places."
+  "why": "round(value, 2) rounds to 2 decimal places.",
+  "hint": "The second argument to round() is the number of decimal places."
  },
  {
   "kind": "output",
@@ -124,7 +132,8 @@ const QUESTIONS = [
    "C"
   ],
   "answer": 0,
-  "why": "In an if/elif/else chain, only the FIRST true condition runs. x > 10 is true, so B is skipped."
+  "why": "In an if/elif/else chain, only the FIRST true condition runs. x > 10 is true, so B is skipped.",
+  "hint": "In an if/elif/else chain, how many branches can run?"
  },
  {
   "kind": "output",
@@ -138,7 +147,8 @@ const QUESTIONS = [
    "Nothing"
   ],
   "answer": 0,
-  "why": "These are two separate if statements (no elif), so both are checked and both are true."
+  "why": "These are two separate if statements (no elif), so both are checked and both are true.",
+  "hint": "Is the second one an elif or a separate if?"
  },
  {
   "kind": "output",
@@ -152,7 +162,8 @@ const QUESTIONS = [
    "Error"
   ],
   "answer": 0,
-  "why": "With and, BOTH sides must be true. left > 0 is false, so the else runs."
+  "why": "With and, BOTH sides must be true. left > 0 is false, so the else runs.",
+  "hint": "With and, both sides have to be true. Check left > 0."
  },
  {
   "kind": "output",
@@ -166,7 +177,8 @@ const QUESTIONS = [
    "6 8 "
   ],
   "answer": 0,
-  "why": "range(start, stop, step) includes start and stops BEFORE stop: 4, 6, 8."
+  "why": "range(start, stop, step) includes start and stops BEFORE stop: 4, 6, 8.",
+  "hint": "range() includes the start but stops before the stop value."
  },
  {
   "kind": "output",
@@ -180,7 +192,8 @@ const QUESTIONS = [
    "3 5 7 "
   ],
   "answer": 0,
-  "why": "A negative step counts down. It stops before reaching 3, so 8, 6, 4."
+  "why": "A negative step counts down. It stops before reaching 3, so 8, 6, 4.",
+  "hint": "A negative step counts down. Does it ever reach 3?"
  },
  {
   "kind": "output",
@@ -194,7 +207,8 @@ const QUESTIONS = [
    "0"
   ],
   "answer": 0,
-  "why": "range(9) is 0 through 8, which is 9 numbers."
+  "why": "range(9) is 0 through 8, which is 9 numbers.",
+  "hint": "range(9) starts at 0. List out the numbers it makes and count them."
  },
  {
   "kind": "output",
@@ -208,7 +222,8 @@ const QUESTIONS = [
    "9"
   ],
   "answer": 0,
-  "why": "k goes 2, 5, 8, 11. At 11 the condition k < 10 is false, so the loop stops and prints 11."
+  "why": "k goes 2, 5, 8, 11. At 11 the condition k < 10 is false, so the loop stops and prints 11.",
+  "hint": "Track k: start at 2 and add 3 each time. When does k < 10 become false?"
  },
  {
   "kind": "output",
@@ -222,7 +237,8 @@ const QUESTIONS = [
    "1"
   ],
   "answer": 0,
-  "why": "A string is a sequence, so the loop runs once per character: 5 times."
+  "why": "A string is a sequence, so the loop runs once per character: 5 times.",
+  "hint": "A for loop over a string runs once per what?"
  },
  {
   "kind": "output",
@@ -236,7 +252,8 @@ const QUESTIONS = [
    "Error"
   ],
   "answer": 0,
-  "why": "break exits the loop immediately, so the code after the loop runs."
+  "why": "break exits the loop immediately, so the code after the loop runs.",
+  "hint": "What does break do to the loop it's in?"
  },
  {
   "kind": "output",
@@ -250,7 +267,8 @@ const QUESTIONS = [
    "012"
   ],
   "answer": 0,
-  "why": "The inner loop runs 2 times for EACH value of i, and it prints i, so each i shows up twice."
+  "why": "The inner loop runs 2 times for EACH value of i, and it prints i, so each i shows up twice.",
+  "hint": "The inner loop prints i, not j. How many times does the inner loop run for each i?"
  },
  {
   "kind": "output",
@@ -264,7 +282,8 @@ const QUESTIONS = [
    "None"
   ],
   "answer": 0,
-  "why": "add() PRINTS 5 but doesn't RETURN anything, so result is None."
+  "why": "add() PRINTS 5 but doesn't RETURN anything, so result is None.",
+  "hint": "Does add() have a return statement? What does a function give back without one?"
  },
  {
   "kind": "output",
@@ -278,7 +297,8 @@ const QUESTIONS = [
    "144"
   ],
   "answer": 0,
-  "why": "area(2) returns 3 * 4 = 12, then 12 * 2 = 24."
+  "why": "area(2) returns 3 * 4 = 12, then 12 * 2 = 24.",
+  "hint": "Figure out what area(2) returns first, then multiply."
  },
  {
   "kind": "output",
@@ -292,7 +312,8 @@ const QUESTIONS = [
    "Error"
   ],
   "answer": 0,
-  "why": "The function returns a tuple (7, 12). Tuple unpacking puts 7 in s and 12 in p."
+  "why": "The function returns a tuple (7, 12). Tuple unpacking puts 7 in s and 12 in p.",
+  "hint": "The function returns two values in order. Which one goes into p?"
  },
  {
   "kind": "output",
@@ -306,7 +327,8 @@ const QUESTIONS = [
    "Error, missing argument"
   ],
   "answer": 0,
-  "why": "No argument was passed, so the default stop=10 is used. range stops before 10."
+  "why": "No argument was passed, so the default stop=10 is used. range stops before 10.",
+  "hint": "No argument was passed in the call, so what value does stop get?"
  },
  {
   "kind": "concept",
@@ -320,7 +342,8 @@ const QUESTIONS = [
    "A module"
   ],
   "answer": 0,
-  "why": "A parameter is the variable in the function header. The value you pass in the call, like say(\"hi\"), is the argument."
+  "why": "A parameter is the variable in the function header. The value you pass in the call, like say(\"hi\"), is the argument.",
+  "hint": "Is message in the function header or in the function call?"
  },
  {
   "kind": "concept",
@@ -334,7 +357,8 @@ const QUESTIONS = [
    "Every time a variable changes"
   ],
   "answer": 0,
-  "why": "Defining a function does nothing on its own. The body runs each time you call it."
+  "why": "Defining a function does nothing on its own. The body runs each time you call it.",
+  "hint": "Writing def creates the function. What makes it actually run?"
  },
  {
   "kind": "output",
@@ -348,7 +372,8 @@ const QUESTIONS = [
    "20 100"
   ],
   "answer": 0,
-  "why": "Index 0 is the first item. Index -1 is the last item."
+  "why": "Index 0 is the first item. Index -1 is the last item.",
+  "hint": "Negative indexes count from the end of the list."
  },
  {
   "kind": "output",
@@ -362,7 +387,8 @@ const QUESTIONS = [
    "['oreos', 'snickers']"
   ],
   "answer": 0,
-  "why": "Slices include the start index and stop BEFORE the end index: indexes 1 and 2."
+  "why": "Slices include the start index and stop BEFORE the end index: indexes 1 and 2.",
+  "hint": "Slices include the start index but not the end index."
  },
  {
   "kind": "output",
@@ -376,7 +402,8 @@ const QUESTIONS = [
    "[3, 6, -1, 7, 9, 7]"
   ],
   "answer": 0,
-  "why": "remove() deletes only the FIRST matching value."
+  "why": "remove() deletes only the FIRST matching value.",
+  "hint": "There are two 7s. Does remove() take out all of them?"
  },
  {
   "kind": "output",
@@ -390,7 +417,8 @@ const QUESTIONS = [
    "5 [5, 6, 7]"
   ],
   "answer": 0,
-  "why": "pop(index) removes by POSITION and returns the removed item."
+  "why": "pop(index) removes by POSITION and returns the removed item.",
+  "hint": "pop() uses a position, not a value, and it gives back what it removed."
  },
  {
   "kind": "output",
@@ -404,7 +432,8 @@ const QUESTIONS = [
    "4 2"
   ],
   "answer": 0,
-  "why": "The outer list has 5 items (the empty list counts). nested[3] is [4, 5], which has 2."
+  "why": "The outer list has 5 items (the empty list counts). nested[3] is [4, 5], which has 2.",
+  "hint": "Count every item in the outer list, including the empty one. Then look at nested[3]."
  },
  {
   "kind": "output",
@@ -418,7 +447,8 @@ const QUESTIONS = [
    "Error"
   ],
   "answer": 0,
-  "why": "Multiplying a list repeats its items."
+  "why": "Multiplying a list repeats its items.",
+  "hint": "Multiplying a string repeats it. What would multiplying a list do?"
  },
  {
   "kind": "output",
@@ -432,7 +462,8 @@ const QUESTIONS = [
    "[1, 3, 4] None"
   ],
   "answer": 0,
-  "why": "sorted() returns a NEW sorted list and leaves the original alone. nums.sort() would change nums in place."
+  "why": "sorted() returns a NEW sorted list and leaves the original alone. nums.sort() would change nums in place.",
+  "hint": "Does sorted() change the original list or make a new one?"
  },
  {
   "kind": "output",
@@ -446,7 +477,8 @@ const QUESTIONS = [
    "Error"
   ],
   "answer": 0,
-  "why": "list3 = list1 doesn't copy. Both names point to the SAME list, so changing one changes both."
+  "why": "list3 = list1 doesn't copy. Both names point to the SAME list, so changing one changes both.",
+  "hint": "Does list3 = list1 make a copy, or just another name for the same list?"
  },
  {
   "kind": "output",
@@ -460,7 +492,8 @@ const QUESTIONS = [
    "Error"
   ],
   "answer": 0,
-  "why": "a[:] makes a copy, so changing b doesn't touch a."
+  "why": "a[:] makes a copy, so changing b doesn't touch a.",
+  "hint": "What does [:] with no start or end index make?"
  },
  {
   "kind": "output",
@@ -474,7 +507,8 @@ const QUESTIONS = [
    "Error"
   ],
   "answer": 0,
-  "why": "table = [] only points the local name at a new list. The original list m is unchanged."
+  "why": "table = [] only points the local name at a new list. The original list m is unchanged.",
+  "hint": "table = [] points table at a brand new list. Does that change the list m points to?"
  },
  {
   "kind": "output",
@@ -488,7 +522,8 @@ const QUESTIONS = [
    "[1, 2, 1]"
   ],
   "answer": 0,
-  "why": "nums is an alias for m, and nums[i] += 1 changes the shared list itself."
+  "why": "nums is an alias for m, and nums[i] += 1 changes the shared list itself.",
+  "hint": "nums[i] += 1 changes items inside the list. Is nums the same list as m?"
  },
  {
   "kind": "output",
@@ -502,7 +537,8 @@ const QUESTIONS = [
    "4"
   ],
   "answer": 0,
-  "why": "First index picks the row (row 1 is [4, 5, 6]). Second index picks the column (index 2 is 6)."
+  "why": "First index picks the row (row 1 is [4, 5, 6]). Second index picks the column (index 2 is 6).",
+  "hint": "First index is the row, second is the column. Both start at 0."
  },
  {
   "kind": "output",
@@ -516,7 +552,8 @@ const QUESTIONS = [
    "4"
   ],
   "answer": 0,
-  "why": "The max of each row is 9 and 4, and 9 + 4 = 13."
+  "why": "The max of each row is 9 and 4, and 9 + 4 = 13.",
+  "hint": "Find the biggest number in each row, then add them."
  },
  {
   "kind": "output",
@@ -530,7 +567,8 @@ const QUESTIONS = [
    "s t tarb"
   ],
   "answer": 0,
-  "why": "word[0] is s, word[-1] is t, and word[1:4] is indexes 1 to 3: tar."
+  "why": "word[0] is s, word[-1] is t, and word[1:4] is indexes 1 to 3: tar.",
+  "hint": "Index 0 is the first letter and -1 is the last. [1:4] gives indexes 1, 2 and 3."
  },
  {
   "kind": "output",
@@ -544,7 +582,8 @@ const QUESTIONS = [
    "hi\n!"
   ],
   "answer": 0,
-  "why": "strip() removes leading and trailing whitespace, including spaces and newlines."
+  "why": "strip() removes leading and trailing whitespace, including spaces and newlines.",
+  "hint": "strip() removes whitespace from which parts of the string?"
  },
  {
   "kind": "output",
@@ -558,7 +597,8 @@ const QUESTIONS = [
    "0 -1"
   ],
   "answer": 0,
-  "why": "find() returns the starting index of the match, or -1 when it isn't found."
+  "why": "find() returns the starting index of the match, or -1 when it isn't found.",
+  "hint": "find() gives the index where the match starts. What does it give when there's no match?"
  },
  {
   "kind": "output",
@@ -572,7 +612,8 @@ const QUESTIONS = [
    "['t', 'wi', 'x']"
   ],
   "answer": 0,
-  "why": "join() puts the separator BETWEEN items, not at the ends."
+  "why": "join() puts the separator BETWEEN items, not at the ends.",
+  "hint": "join() puts the separator between items. Does it add one at the start or end?"
  },
  {
   "kind": "output",
@@ -586,7 +627,8 @@ const QUESTIONS = [
    "('a', 'b', 'c')"
   ],
   "answer": 0,
-  "why": "split(\",\") breaks the string at each comma and returns a list."
+  "why": "split(\",\") breaks the string at each comma and returns a list.",
+  "hint": "split() turns a string into what type?"
  },
  {
   "kind": "output",
@@ -600,7 +642,8 @@ const QUESTIONS = [
    "False False"
   ],
   "answer": 0,
-  "why": "Strings compare by ASCII values. a comes before s, and uppercase letters (A is 65) come before lowercase (a is 97)."
+  "why": "Strings compare by ASCII values. a comes before s, and uppercase letters (A is 65) come before lowercase (a is 97).",
+  "hint": "Strings compare by ASCII value. Do uppercase letters come before or after lowercase?"
  },
  {
   "kind": "concept",
@@ -614,7 +657,8 @@ const QUESTIONS = [
    "Nothing happens"
   ],
   "answer": 0,
-  "why": "Strings can't be changed in place. You'd build a new one, like \"H\" + word[1:]."
+  "why": "Strings can't be changed in place. You'd build a new one, like \"H\" + word[1:].",
+  "hint": "Can you change a string in place, the way you can change a list?"
  },
  {
   "kind": "output",
@@ -628,7 +672,8 @@ const QUESTIONS = [
    "3 olympia"
   ],
   "answer": 0,
-  "why": "in checks the KEYS, not the values. You'd need \"olympia\" in caps.values()."
+  "why": "in checks the KEYS, not the values. You'd need \"olympia\" in caps.values().",
+  "hint": "When you use in with a dictionary, does it check the keys or the values?"
  },
  {
   "kind": "output",
@@ -642,7 +687,8 @@ const QUESTIONS = [
    "Error"
   ],
   "answer": 0,
-  "why": "Keys are unique, so assigning to d[\"I\"] again overwrites 1 with 10. Then 10 + 5 = 15."
+  "why": "Keys are unique, so assigning to d[\"I\"] again overwrites 1 with 10. Then 10 + 5 = 15.",
+  "hint": "A dictionary can't have two of the same key. What happens to the old value?"
  },
  {
   "kind": "concept",
@@ -656,7 +702,8 @@ const QUESTIONS = [
    "A tuple"
   ],
   "answer": 0,
-  "why": "Lists are mutable, so they can't be dictionary keys. Strings, ints and tuples can."
+  "why": "Lists are mutable, so they can't be dictionary keys. Strings, ints and tuples can.",
+  "hint": "Dictionary keys can't change after they're added. Which of these can be changed?"
  },
  {
   "kind": "concept",
@@ -670,7 +717,8 @@ const QUESTIONS = [
    "A tuple has no order"
   ],
   "answer": 0,
-  "why": "Tuples are like lists that can't be changed. Indexing and slicing work the same way."
+  "why": "Tuples are like lists that can't be changed. Indexing and slicing work the same way.",
+  "hint": "Functions use tuples to return multiple values safely. What can't you do to a tuple?"
  },
  {
   "kind": "concept",
@@ -684,7 +732,8 @@ const QUESTIONS = [
    "Open, write, return"
   ],
   "answer": 0,
-  "why": "Open the file, read or write its contents, then close it."
+  "why": "Open the file, read or write its contents, then close it.",
+  "hint": "Before you can read a file you have to get it ready, and when you're done you clean up."
  },
  {
   "kind": "concept",
@@ -698,7 +747,8 @@ const QUESTIONS = [
    "Crashes"
   ],
   "answer": 0,
-  "why": "\"w\" mode overwrites. Use \"r\" to read and \"a\" to append to the end."
+  "why": "\"w\" mode overwrites. Use \"r\" to read and \"a\" to append to the end.",
+  "hint": "w stands for write. Does it add to the file or start fresh?"
  },
  {
   "kind": "output",
@@ -712,7 +762,8 @@ const QUESTIONS = [
    "22\\n"
   ],
   "answer": 0,
-  "why": "strip() removes the newline, split(\",\") makes a list, and index 1 is \"22\"."
+  "why": "strip() removes the newline, split(\",\") makes a list, and index 1 is \"22\".",
+  "hint": "strip, then split on commas, then grab index 1. Index 0 is the first value."
  },
  {
   "kind": "concept",
@@ -726,7 +777,8 @@ const QUESTIONS = [
    "The number of lines"
   ],
   "answer": 0,
-  "why": "That's why the code-along strips each line before splitting it."
+  "why": "That's why the code-along strips each line before splitting it.",
+  "hint": "Each line from the file keeps something at the end. That's why the code-along calls strip()."
  },
  {
   "kind": "output",
@@ -740,7 +792,8 @@ const QUESTIONS = [
    "[5, 6, 7]"
   ],
   "answer": 0,
-  "why": "map() applies the function to every item in the list."
+  "why": "map() applies the function to every item in the list.",
+  "hint": "map() runs the lambda on every item in the list."
  },
  {
   "kind": "output",
@@ -754,7 +807,8 @@ const QUESTIONS = [
    "[1, 0, 1]"
   ],
   "answer": 0,
-  "why": "filter() keeps only the items where the function returns True. These are the odd numbers."
+  "why": "filter() keeps only the items where the function returns True. These are the odd numbers.",
+  "hint": "filter() keeps the items where the lambda returns True. Which numbers are odd?"
  },
  {
   "kind": "output",
@@ -768,7 +822,8 @@ const QUESTIONS = [
    "5"
   ],
   "answer": 0,
-  "why": "reduce() combines the list into one value: (3 + 4) + 5 = 12."
+  "why": "reduce() combines the list into one value: (3 + 4) + 5 = 12.",
+  "hint": "reduce() combines the list into one value, two items at a time."
  },
  {
   "kind": "output",
@@ -782,7 +837,8 @@ const QUESTIONS = [
    "0 mary"
   ],
   "answer": 0,
-  "why": "num_subjects is a class-level attribute shared by all objects, so it counts both. b.name is mary."
+  "why": "num_subjects is a class-level attribute shared by all objects, so it counts both. b.name is mary.",
+  "hint": "num_subjects belongs to the class, not to each object. How many objects were made?"
  },
  {
   "kind": "concept",
@@ -796,7 +852,8 @@ const QUESTIONS = [
    "The module"
   ],
   "answer": 0,
-  "why": "In sub2.record_measurement(...), self refers to sub2."
+  "why": "In sub2.record_measurement(...), self refers to sub2.",
+  "hint": "In sub2.record_measurement(...), what's to the left of the dot?"
  },
  {
   "kind": "concept",
@@ -810,6 +867,7 @@ const QUESTIONS = [
    "When the object is deleted"
   ],
   "answer": 0,
-  "why": "print(sub1) calls __str__() automatically. That's an implicit invocation."
+  "why": "print(sub1) calls __str__() automatically. That's an implicit invocation.",
+  "hint": "What does print() need from an object in order to show it?"
  }
 ];

@@ -269,8 +269,8 @@
     function nextQuestion() {
       $("quiz-next").classList.add("hidden");
       const q = quizQs[quizI];
-      renderQuestion($("quiz-box"), q, `Question ${quizI + 1} of ${quizQs.length}`, ok => {
-        quizResults.push({ topic: q.topic, ok });
+      renderQuestion($("quiz-box"), q, `Question ${quizI + 1} of ${quizQs.length}`, (ok, hint) => {
+        quizResults.push({ topic: q.topic, ok, hint });
         $("quiz-next").textContent = quizI < quizQs.length - 1 ? "Next question" : "Go to break";
         $("quiz-next").classList.remove("hidden");
       });

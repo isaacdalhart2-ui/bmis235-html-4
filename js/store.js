@@ -80,10 +80,10 @@ const Store = (() => {
   }
 
   function toCSV(data) {
-    const rows = [["type", "date", "subject_or_detail", "planned_min", "focused_min", "completed", "tab_leaves", "phone_pickups", "screen_hours", "quiz_correct", "quiz_total"]];
-    data.sessions.forEach(s => rows.push(["session", new Date(s.start).toLocaleString(), s.subject, s.plannedMin, s.focusedMin.toFixed(1), s.completed, s.tabLeaves, s.pickups, "", "", ""]));
-    data.checkins.forEach(c => rows.push(["phone_checkin", c.date, "", "", "", "", "", c.pickups, c.screenHours, "", ""]));
-    data.quizzes.forEach(q => rows.push(["quiz", new Date(q.date).toLocaleString(), "CS 121", "", "", "", "", "", "", q.correct, q.total]));
+    const rows = [["type", "date", "subject_or_detail", "planned_min", "focused_min", "completed", "tab_leaves", "phone_pickups", "screen_hours", "quiz_correct", "quiz_total", "quiz_hints"]];
+    data.sessions.forEach(s => rows.push(["session", new Date(s.start).toLocaleString(), s.subject, s.plannedMin, s.focusedMin.toFixed(1), s.completed, s.tabLeaves, s.pickups, "", "", "", ""]));
+    data.checkins.forEach(c => rows.push(["phone_checkin", c.date, "", "", "", "", "", c.pickups, c.screenHours, "", "", ""]));
+    data.quizzes.forEach(q => rows.push(["quiz", new Date(q.date).toLocaleString(), "CS 121", "", "", "", "", "", "", q.correct, q.total, q.hints ?? ""]));
     return rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
   }
 

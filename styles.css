@@ -261,6 +261,13 @@ pre.code {
 }
 .feedback strong.ok { color: var(--green); }
 .feedback strong.no { color: var(--red); }
+.hint {
+  margin-top: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: #fff8eb;
+  border-left: 4px solid var(--amber);
+}
 .topic-tag {
   display: inline-block;
   font-size: 0.75rem;

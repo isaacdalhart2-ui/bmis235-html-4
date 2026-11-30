@@ -24,6 +24,8 @@ function renderQuestion(box, q, label, onAnswer) {
     </div>
     <h3 style="margin-top:.75rem">${escapeHTML(q.prompt)}</h3>
     ${q.code ? `<pre class="code">${escapeHTML(q.code)}</pre>` : ""}
+    ${q.hint ? `<button class="btn ghost hint-btn" type="button" style="padding:.35rem .9rem;font-size:.9rem">💡 Show hint</button>
+    <div class="hint hidden" role="note"><strong>Hint:</strong> ${escapeHTML(q.hint)}</div>` : ""}
     <div class="options">
       ${order.map(o => `<button class="option${mono ? " mono" : ""}" data-i="${o.i}">${escapeHTML(o.text)}</button>`).join("")}
     </div>
@@ -31,7 +33,15 @@ function renderQuestion(box, q, label, onAnswer) {
   `;
   const buttons = box.querySelectorAll(".option");
   const fb = box.querySelector(".feedback");
+  const hintBtn = box.querySelector(".hint-btn");
+  let usedHint = false;
+  if (hintBtn) hintBtn.addEventListener("click", () => {
+    usedHint = true;
+    box.querySelector(".hint").classList.remove("hidden");
+    hintBtn.remove();
+  });
   buttons.forEach(btn => btn.addEventListener("click", () => {
+    if (hintBtn && hintBtn.isConnected) hintBtn.remove();
     const picked = Number(btn.dataset.i);
     const ok = picked === q.answer;
     buttons.forEach(b => {
@@ -41,12 +51,12 @@ function renderQuestion(box, q, label, onAnswer) {
     if (!ok) btn.classList.add("wrong");
     fb.innerHTML = `<strong class="${ok ? "ok" : "no"}">${ok ? "Correct." : "Not quite."}</strong> ${escapeHTML(q.why)}`;
     fb.classList.remove("hidden");
-    onAnswer(ok);
+    onAnswer(ok, usedHint);
   }));
 }
 
 function saveQuizResult(results) {
-  // results: [{topic, ok}]
+  // results: [{topic, ok, hint}]
   const topics = {};
   results.forEach(r => {
     topics[r.topic] = topics[r.topic] || [0, 0];
@@ -57,6 +67,7 @@ function saveQuizResult(results) {
     date: Date.now(),
     correct: results.filter(r => r.ok).length,
     total: results.length,
+    hints: results.filter(r => r.hint).length,
     topics
   }));
 }

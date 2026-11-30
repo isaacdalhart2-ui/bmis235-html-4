@@ -91,7 +91,7 @@
       <h2 style="margin-top:1.5rem">CS quiz scores</h2>
       <div class="table-scroll">
         <table>
-          <thead><tr><th>When</th><th>Score</th><th>Weakest topic</th></tr></thead>
+          <thead><tr><th>When</th><th>Score</th><th>Hints used</th><th>Weakest topic</th></tr></thead>
           <tbody id="quiz-rows"></tbody>
         </table>
       </div>
@@ -204,9 +204,10 @@
         return `<tr>
           <td>${new Date(q.date).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</td>
           <td>${q.correct} / ${q.total}</td>
+          <td>${q.hints ?? "–"}</td>
           <td>${weakest ? weakest[0] : "None missed"}</td>
         </tr>`;
-      }).join("") : `<tr><td colspan="3" class="note">No quizzes yet. <a href="cs-quiz.html">Take one.</a></td></tr>`;
+      }).join("") : `<tr><td colspan="4" class="note">No quizzes yet. <a href="cs-quiz.html">Take one.</a></td></tr>`;
 
       // ---- settings ----
       $("s-goal").value = s.weeklyGoalHours;

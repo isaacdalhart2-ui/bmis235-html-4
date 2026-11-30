@@ -217,6 +217,85 @@ concept("Classes", "When is __str__() called?",
     "print(sub1) calls __str__() automatically. That's an implicit invocation.")
 
 
+# ---------- Hints (one per question, same order as above) ----------
+# A hint nudges toward the answer without giving it away.
+HINTS = [
+    # Operators / types / printing
+    "There are three different division operators here: one gives a whole number, one gives the remainder, and one gives a decimal.",
+    "Remember PEMDAS. Which goes first, ** or *?",
+    "Go one line at a time and write down what x is after each line.",
+    "Look at the quotes around 5. What type is x?",
+    "Does 5.7 have a decimal part? What does Python call numbers like that?",
+    "sep goes between items. Does it also go after the last one?",
+    "Normally print() ends with a newline. What does end=\"\" change?",
+    "The second argument to round() is the number of decimal places.",
+    # Conditionals
+    "In an if/elif/else chain, how many branches can run?",
+    "Is the second one an elif or a separate if?",
+    "With and, both sides have to be true. Check left > 0.",
+    # Loops
+    "range() includes the start but stops before the stop value.",
+    "A negative step counts down. Does it ever reach 3?",
+    "range(9) starts at 0. List out the numbers it makes and count them.",
+    "Track k: start at 2 and add 3 each time. When does k < 10 become false?",
+    "A for loop over a string runs once per what?",
+    "What does break do to the loop it's in?",
+    "The inner loop prints i, not j. How many times does the inner loop run for each i?",
+    # Functions
+    "Does add() have a return statement? What does a function give back without one?",
+    "Figure out what area(2) returns first, then multiply.",
+    "The function returns two values in order. Which one goes into p?",
+    "No argument was passed in the call, so what value does stop get?",
+    "Is message in the function header or in the function call?",
+    "Writing def creates the function. What makes it actually run?",
+    # Lists
+    "Negative indexes count from the end of the list.",
+    "Slices include the start index but not the end index.",
+    "There are two 7s. Does remove() take out all of them?",
+    "pop() uses a position, not a value, and it gives back what it removed.",
+    "Count every item in the outer list, including the empty one. Then look at nested[3].",
+    "Multiplying a string repeats it. What would multiplying a list do?",
+    "Does sorted() change the original list or make a new one?",
+    # Aliasing
+    "Does list3 = list1 make a copy, or just another name for the same list?",
+    "What does [:] with no start or end index make?",
+    "table = [] points table at a brand new list. Does that change the list m points to?",
+    "nums[i] += 1 changes items inside the list. Is nums the same list as m?",
+    # 2D lists
+    "First index is the row, second is the column. Both start at 0.",
+    "Find the biggest number in each row, then add them.",
+    # Strings
+    "Index 0 is the first letter and -1 is the last. [1:4] gives indexes 1, 2 and 3.",
+    "strip() removes whitespace from which parts of the string?",
+    "find() gives the index where the match starts. What does it give when there's no match?",
+    "join() puts the separator between items. Does it add one at the start or end?",
+    "split() turns a string into what type?",
+    "Strings compare by ASCII value. Do uppercase letters come before or after lowercase?",
+    "Can you change a string in place, the way you can change a list?",
+    # Dictionaries / tuples
+    "When you use in with a dictionary, does it check the keys or the values?",
+    "A dictionary can't have two of the same key. What happens to the old value?",
+    "Dictionary keys can't change after they're added. Which of these can be changed?",
+    "Functions use tuples to return multiple values safely. What can't you do to a tuple?",
+    # Files
+    "Before you can read a file you have to get it ready, and when you're done you clean up.",
+    "w stands for write. Does it add to the file or start fresh?",
+    "strip, then split on commas, then grab index 1. Index 0 is the first value.",
+    "Each line from the file keeps something at the end. That's why the code-along calls strip().",
+    # Lambda
+    "map() runs the lambda on every item in the list.",
+    "filter() keeps the items where the lambda returns True. Which numbers are odd?",
+    "reduce() combines the list into one value, two items at a time.",
+    # Classes
+    "num_subjects belongs to the class, not to each object. How many objects were made?",
+    "In sub2.record_measurement(...), what's to the left of the dot?",
+    "What does print() need from an object in order to show it?",
+]
+assert len(HINTS) == len(Q), f"{len(HINTS)} hints for {len(Q)} questions"
+for q, h in zip(Q, HINTS):
+    q["hint"] = h
+
+
 def run(code):
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):

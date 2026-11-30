@@ -25,7 +25,7 @@
 
   <main class="wrap">
     <h1>CS 121 Quiz</h1>
-    <p class="lede">Mostly "what does this print?" questions, built from the CS 121 code-along examples. Topics you miss come up more often next time.</p>
+    <p class="lede">Mostly "what does this print?" questions, built from the CS 121 code-along examples. Topics you miss come up more often next time. Stuck? Every question has a hint. Try it without one first.</p>
 
     <section id="setup" class="card">
       <h2>Set up a round</h2>
@@ -102,8 +102,8 @@
       $("next").classList.add("hidden");
       $("q-bar").style.width = (100 * i / qs.length) + "%";
       const q = qs[i];
-      renderQuestion($("q-box"), q, `Question ${i + 1} of ${qs.length}`, ok => {
-        results.push({ topic: q.topic, ok });
+      renderQuestion($("q-box"), q, `Question ${i + 1} of ${qs.length}`, (ok, hint) => {
+        results.push({ topic: q.topic, ok, hint });
         if (!ok) missed.push(q);
         $("next").textContent = i < qs.length - 1 ? "Next" : "See results";
         $("next").classList.remove("hidden");
@@ -116,7 +116,8 @@
       saveQuizResult(results);
       const right = results.filter(r => r.ok).length;
       const pct = Math.round(100 * right / results.length);
-      $("score-title").textContent = `${right} of ${results.length} (${pct}%)`;
+      const hints = results.filter(r => r.hint).length;
+      $("score-title").textContent = `${right} of ${results.length} (${pct}%) · ${hints} hint${hints === 1 ? "" : "s"} used`;
       const by = {};
       results.forEach(r => { by[r.topic] = by[r.topic] || [0, 0]; r.ok ? by[r.topic][0]++ : by[r.topic][1]++; });
       $("topic-rows").innerHTML = Object.entries(by)
