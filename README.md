@@ -2,7 +2,7 @@
 
 **By:** Isaac Dalhart (idalhart)
 **Path:** Path 2 · Full Build (AI-Assisted)
-**Live site:** _add your Cloudflare `.pages.dev` link here_
+**Live site:** https://bmis235-html-4.isaacdalhart2.workers.dev/
 
 A study site built to fix my problem of putting off studying (and opening TikTok) since soccer season ended. The problem statement is at the top of the home page.
 
