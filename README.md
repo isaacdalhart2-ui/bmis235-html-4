@@ -19,3 +19,15 @@ I'm building a study check-in tool for college athletes in the offseason who put
 - **Claude built:** the HTML, CSS and JavaScript, and the quiz questions, based on the CS 121 code-along repo. Every "what does this print?" answer was checked by running the code in Python (`build/questions_src.py`).
 
 Data is saved in the browser (localStorage) on the device you use.
+
+## How to use the study check-in tool
+Open the live site on your phone (link above). Everything is on the home page.
+
+1. **Set your daily goal.** Type how many minutes you want to study per day (default 60). It saves automatically.
+2. **Tap Start** when you sit down to study. The timer keeps running even if you lock your phone or reload the page.
+3. **Tap Stop** when you're done or get pulled away. Pick what pulled you away (TikTok, Instagram, Texts, Tired, Nothing, or Other), add an optional note, and tap **Save session**.
+4. **Check the dashboard.** It shows today's minutes against your goal, a bar chart of the last 7 days (green bars hit the goal), your current streak of days that hit the goal, and your top distraction this week ("Nothing" isn't counted).
+5. **Send me your results.** Tap **Export my data** to download a CSV of every session (`lock-in-study-sessions.csv`) and send it to me.
+6. **Start over.** **Reset data** deletes all sessions and resets the goal to 60, after asking you to confirm.
+
+Notes: data is stored only in your browser on that device, so a different phone or browser starts empty, and clearing site data erases it. The tool is plain HTML, CSS and JS (`index.html`, `checkin.css`, `js/checkin.js`) with no build step or libraries. The other pages (`focus-session.html`, `cs-quiz.html`, `movement-breaks.html`, `progress-log.html`) are from earlier versions and are no longer linked from the home page.

@@ -3,90 +3,114 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lock In | Home</title>
+  <title>Lock In | Study Check-In</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2746%27 fill=%27%23c8102e%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2752%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3EL%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="checkin.css">
 </head>
 <body>
-  <header class="site-header">
+  <header class="top">
     <div class="wrap">
-      <a class="brand" href="index.html">Lock<span>In</span></a>
-      <nav aria-label="Main menu">
-        <ul>
-          <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="focus-session.html">Focus Session</a></li>
-          <li><a href="cs-quiz.html">CS Quiz</a></li>
-          <li><a href="movement-breaks.html">Movement Breaks</a></li>
-          <li><a href="progress-log.html">Progress Log</a></li>
-        </ul>
-      </nav>
+      <div class="brand">Lock<span>In</span></div>
+      <p>A study check-in for college athletes in the offseason</p>
     </div>
   </header>
 
   <main class="wrap">
 
-    <!-- THE PROBLEM: Isaac's own words (AI only fixed spelling and grammar) -->
-    <section class="card problem" aria-labelledby="problem-heading">
-      <h1 id="problem-heading">The Problem</h1>
-      <dl>
-        <dt>The problem:</dt>
-        <dd>Ever since the soccer season ended, I have had more free time. This causes my screen time to go up, and I noticed I open TikTok during my study time. I have more free time since the season ended, but it's actually hurting me more.</dd>
-
-        <dt>How I know it's real:</dt>
-        <dd>My screen time jumped from a previous 4 hours a day to 6 hours a day now. I am now at 180 pickups a day. My Econ grade dropped from B+ to B-, CS dropped from A- to B, and nothing went up.</dd>
-
-        <dt>What "fixed" looks like:</dt>
-        <dd>My screen time drops to 5 hours a day, pickups drop to 100 a day, and I get 7 hours of focused studying a week.</dd>
-      </dl>
-    </section>
-
-    <!-- MY TOOLS -->
-    <section aria-labelledby="tools-heading">
-      <span class="section-label">My Tools</span>
-      <h2 id="tools-heading">Four tools, one study routine</h2>
-      <p class="lede">A study block goes like this: check in and put the phone away, focus until the timer ends, answer a few CS questions, do a movement break, and log it.</p>
-
-      <div class="tool-grid">
-        <a class="tool" href="focus-session.html">
-          <div class="icon" aria-hidden="true">⏱️</div>
-          <h3>Focus Session</h3>
-          <p>I can't start the timer until my phone is face-down in another room, so TikTok isn't the first thing I reach for.</p>
-        </a>
-        <a class="tool" href="cs-quiz.html">
-          <div class="icon" aria-hidden="true">🐍</div>
-          <h3>CS Quiz</h3>
-          <p>Practice questions from my CS 121 code-alongs, so my focused time goes straight at the class where my grade dropped.</p>
-        </a>
-        <a class="tool" href="movement-breaks.html">
-          <div class="icon" aria-hidden="true">⚽</div>
-          <h3>Movement Breaks</h3>
-          <p>Breaks are pushups and wall sits instead of scrolling, which keeps breaks short and gets me back to studying.</p>
-        </a>
-        <a class="tool" href="progress-log.html">
-          <div class="icon" aria-hidden="true">📈</div>
-          <h3>Progress Log</h3>
-          <p>Tracks focused hours against my 7-hour goal and my daily screen time and pickups, so I can prove whether this worked.</p>
-        </a>
+    <!-- THE PROBLEM: Isaac writes this himself -->
+    <section aria-labelledby="problem-h">
+      <span class="label">The Problem</span>
+      <h2 id="problem-h" class="hidden">The Problem</h2>
+      <div class="card placeholder">
+        <h3>The problem</h3>
+        <p>[Isaac: write this in your own words.]</p>
+      </div>
+      <div class="card placeholder">
+        <h3>How I found it</h3>
+        <p>[Isaac: write this in your own words.]</p>
+      </div>
+      <div class="card placeholder">
+        <h3>What fixed looks like</h3>
+        <p>[Isaac: write this in your own words.]</p>
       </div>
     </section>
 
-    <!-- DID IT WORK? Isaac writes this section in his own words after using the tools -->
-    <section class="card todo" aria-labelledby="worked-heading" style="margin-top:1.5rem">
-      <span class="section-label">Did It Work?</span>
-      <h2 id="worked-heading">Did It Work?</h2>
-       <!-- DID IT WORK? Isaac's own words -->
-    <section class="card" aria-labelledby="worked-heading" style="margin-top:1.5rem">
-      <span class="section-label">Did It Work?</span>
-      <h2 id="worked-heading">Did It Work?</h2>
-      <p>I used it one day to study and could notice it was a better study tool than just watching review videos, and my phone pickups during my study time went down. It did fix the problem and I will actually start using this tool to help me prepare for my last test. Scott in my CS class went through the website and said a hint tool would help, so that's what I changed.</p>
-      <p><strong>What I decided vs. what AI built:</strong> I picked the problem, wrote the problem statement (AI only fixed spelling and grammar), set the targets, and chose the tools. Claude wrote the code and the quiz questions, which I checked against my class material.</p>
+    <!-- THE SOLUTION -->
+    <section aria-labelledby="solution-h">
+      <span class="label">The Solution</span>
+      <h2 id="solution-h">Study check-in</h2>
+      <p>[Placeholder: a short description of the solution goes here. Start a session, study, and when you stop, log what pulled you away.]</p>
+
+      <!-- Timer -->
+      <div class="card" id="timer-card">
+        <div class="timer" id="timer" role="timer" aria-live="off">00:00</div>
+        <button type="button" class="btn go" id="toggle">Start</button>
+        <p class="msg" id="timer-msg" aria-live="polite"></p>
+      </div>
+
+      <!-- What pulled you away? -->
+      <div class="card hidden" id="why-card" aria-labelledby="why-h">
+        <h3 id="why-h">What pulled you away?</h3>
+        <p class="note" id="why-summary"></p>
+        <div class="chips" id="chips" role="group" aria-label="What pulled you away?"></div>
+        <label for="note">Optional note</label>
+        <input type="text" id="note" maxlength="140" placeholder="Anything else? (optional)" autocomplete="off">
+        <div class="stack" style="margin-top:.8rem">
+          <button type="button" class="btn" id="save" disabled>Save session</button>
+        </div>
+        <p class="msg" id="why-msg" aria-live="polite">Pick one to save.</p>
+      </div>
+
+      <!-- Goal -->
+      <div class="card">
+        <label for="goal" style="margin-top:0">Daily study goal (minutes)</label>
+        <input type="number" id="goal" inputmode="numeric" min="1" max="1440" step="1" value="60">
+      </div>
+
+      <!-- Dashboard -->
+      <div class="card" aria-labelledby="dash-h">
+        <h3 id="dash-h">Today</h3>
+        <p style="margin:0"><strong id="today-min">0</strong> of <span id="goal-label">60</span> minutes</p>
+        <div class="bar" id="today-bar" role="progressbar" aria-label="Today's minutes toward goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
+
+        <div class="stats" style="margin-top:.9rem">
+          <div class="stat"><div class="num" id="streak">0</div><div class="lbl">Day streak (hit goal)</div></div>
+          <div class="stat"><div class="num" id="top-distraction">None yet</div><div class="lbl">Top distraction this week</div></div>
+        </div>
+
+        <h3 style="margin-top:1.1rem">Last 7 days (minutes)</h3>
+        <div class="week" id="week" role="img" aria-label="Bar chart of minutes studied in the last 7 days"></div>
+        <div class="days" id="week-days" aria-hidden="true"></div>
+        <p class="note">Green bars hit the goal.</p>
+      </div>
+
+      <!-- Data -->
+      <div class="card">
+        <h3>Your data</h3>
+        <p class="note">Saved only on this device. Tap export and send me the file.</p>
+        <div class="stack">
+          <button type="button" class="btn ghost" id="export">Export my data</button>
+          <button type="button" class="btn danger" id="reset">Reset data</button>
+        </div>
+        <p class="msg" id="data-msg" aria-live="polite"></p>
+      </div>
     </section>
+
+    <!-- DID IT WORK? Isaac fills these in -->
+    <section aria-labelledby="worked-h">
+      <span class="label">Did It Work?</span>
+      <h2 id="worked-h" class="hidden">Did It Work?</h2>
+      <div class="card placeholder"><h3>Who used it and how</h3></div>
+      <div class="card placeholder"><h3>Did it fix the problem and how I know</h3></div>
+      <div class="card placeholder"><h3>What I changed after testing</h3></div>
     </section>
 
   </main>
 
   <footer>
-    <p>Lock In · Isaac Dalhart (idalhart) · BMIS 235 HTML-4</p>
+    <p>Isaac Dalhart</p>
   </footer>
+
+  <script src="js/checkin.js"></script>
 </body>
 </html>
