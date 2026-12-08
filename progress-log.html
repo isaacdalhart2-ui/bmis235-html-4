@@ -16,6 +16,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="focus-session.html">Focus Session</a></li>
           <li><a href="cs-quiz.html">CS Quiz</a></li>
+          <li><a href="econ-quiz.html">Econ Quiz</a></li>
           <li><a href="movement-breaks.html">Movement Breaks</a></li>
           <li><a href="progress-log.html" aria-current="page">Progress Log</a></li>
         </ul>
@@ -203,7 +204,7 @@
           .sort((a, b) => (a[1][0] / a[1][1]) - (b[1][0] / b[1][1]))[0];
         return `<tr>
           <td>${new Date(q.date).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</td>
-          <td>${q.correct} / ${q.total}</td>
+          <td>${q.correct} / ${q.total} <span class="note">· ${q.subject || "CS 121"}</span></td>
           <td>${q.hints ?? "–"}</td>
           <td>${weakest ? weakest[0] : "None missed"}</td>
         </tr>`;

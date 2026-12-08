@@ -55,7 +55,7 @@ function renderQuestion(box, q, label, onAnswer) {
   }));
 }
 
-function saveQuizResult(results) {
+function saveQuizResult(results, subject = "CS 121") {
   // results: [{topic, ok, hint}]
   const topics = {};
   results.forEach(r => {
@@ -65,6 +65,7 @@ function saveQuizResult(results) {
   });
   Store.update(d => d.quizzes.push({
     date: Date.now(),
+    subject,
     correct: results.filter(r => r.ok).length,
     total: results.length,
     hints: results.filter(r => r.hint).length,
@@ -73,11 +74,11 @@ function saveQuizResult(results) {
 }
 
 // Pick questions, favoring topics missed most in past quizzes
-function pickQuestions(n, topic) {
-  let pool = topic && topic !== "All" ? QUESTIONS.filter(q => q.topic === topic) : QUESTIONS.slice();
+function pickQuestions(n, topic, bank = QUESTIONS, subject = "CS 121") {
+  let pool = topic && topic !== "All" ? bank.filter(q => q.topic === topic) : bank.slice();
   const data = Store.load();
   const miss = {};
-  data.quizzes.forEach(z => Object.entries(z.topics || {}).forEach(([t, [r, tot]]) => {
+  data.quizzes.filter(z => (z.subject || "CS 121") === subject).forEach(z => Object.entries(z.topics || {}).forEach(([t, [r, tot]]) => {
     miss[t] = (miss[t] || 0) + (tot - r);
   }));
   // weight: 1 + number of past misses in that topic

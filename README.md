@@ -11,6 +11,7 @@ I'm building a study check-in tool for college athletes in the offseason who put
 - `index.html`: The Problem, My Tools, Did It Work?
 - `focus-session.html`: phone check-in, focus timer, 3 CS questions, movement break
 - `cs-quiz.html`: CS 121 practice quiz (58 questions)
+- `econ-quiz.html`: Principles of Microeconomics practice quiz (54 questions, 7 topics, same hints and missed-topic weighting as the CS quiz; questions live in `js/econ-questions.js`, generated and number-checked by `build/econ_questions_src.py`)
 - `movement-breaks.html`: exercise breaks with a timer
 - `progress-log.html`: focused hours, daily screen time and pickups, quiz scores, CSV export
 
