@@ -4,7 +4,8 @@
 **Path:** Path 2 · Full Build (AI-Assisted)
 **Live site:** https://bmis235-html-4.isaacdalhart2.workers.dev/
 
-A study site built to fix my problem of putting off studying (and opening TikTok) since soccer season ended. The problem statement is at the top of the home page.
+## What I'm building and why
+I'm building a study check-in tool for college athletes in the offseason who put off studying because they open social media first. It times study sessions, asks what pulled you away when you stop, and shows a dashboard of minutes studied, streaks, and top distractions. I chose this because once my season ended, TikTok became the first thing I opened at study time, and seeing the pattern in real numbers is the first step to changing it.
 
 ## Pages
 - `index.html`: The Problem, My Tools, Did It Work?
