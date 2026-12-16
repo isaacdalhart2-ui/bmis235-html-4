@@ -138,3 +138,10 @@ textarea {
 }
 .reset-timer { display: block; margin: .4rem auto 0; }
 .reset-timer.hidden { display: none; }
+
+/* Motivation card */
+.motivate { text-align: center; border: 2px solid var(--green); background: #f1faf4; }
+.motivate-emoji { font-size: 2.4rem; line-height: 1; }
+.motivate h3 { font-size: 1.4rem; color: var(--navy); margin: .3rem 0 .4rem; }
+.motivate p { margin: 0 0 .6rem; }
+.motivate-goal { font-weight: 700; color: var(--green); }
