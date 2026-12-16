@@ -153,6 +153,7 @@
     if (!running) { $("pushup-next").textContent = "Every " + (DEMO ? "30 seconds (demo)" : "20 minutes") + " you'll get a 5-pushup break."; $("pushup-modal").classList.add("hidden"); }
     paintPushupCount();
     $("why-card").classList.toggle("hidden", !asking);
+    $("reset-timer").classList.toggle("hidden", !running && !asking);
     if (asking) {
       $("why-summary").textContent = "You studied for " + fmt(state.pending.seconds) + ".";
     }
@@ -162,6 +163,7 @@
 
   function start() {
     if (state.active || state.pending) return;
+    $("timer-msg").textContent = "";
     primeAudio();
     state.active = { start: Date.now(), acked: 0, pushups: 0 };
     paintControls();
@@ -183,6 +185,22 @@
     paintControls();
     saveWithNotice();
     $("why-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  // Throw away the current session (running or waiting to be saved) without logging it.
+  function resetTimer() {
+    if (!state.active && !state.pending) return;
+    if (!window.confirm("Reset the timer? This session won't be saved.")) return;
+    state.active = null;
+    state.pending = null;
+    chosen = null;
+    $("note").value = "";
+    $("pushup-modal").classList.add("hidden");
+    $("timer-msg").textContent = "Timer reset.";
+    saveWithNotice();
+    paintChips();
+    paintControls();
+    renderDashboard();
   }
 
   function saveWithNotice() {
@@ -351,6 +369,7 @@
     $("goal").value = state.goal;
     $("toggle").addEventListener("click", function () { state.active ? stop() : start(); });
     $("save").addEventListener("click", saveSession);
+    $("reset-timer").addEventListener("click", resetTimer);
     $("goal").addEventListener("change", onGoal);
     $("goal").addEventListener("input", onGoal);
     $("export").addEventListener("click", exportCsv);

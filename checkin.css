@@ -136,3 +136,5 @@ textarea {
   width: 100%; font: inherit; padding: .6rem .75rem; border: 2px solid var(--line);
   border-radius: 12px; background: #fff; resize: vertical; min-height: 64px;
 }
+.reset-timer { display: block; margin: .4rem auto 0; }
+.reset-timer.hidden { display: none; }
