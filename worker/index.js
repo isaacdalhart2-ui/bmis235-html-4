@@ -1,7 +1,25 @@
 // Lock In: serves the static site and answers /api/tutor with Cloudflare Workers AI.
 // No API key: the AI binding comes from wrangler.jsonc and the Cloudflare account.
 
-const MODEL = "@cf/meta/llama-3.1-8b-instruct";
+// Tried in order; if one is unavailable on the account, the next one is used.
+const MODELS = [
+  "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "@cf/meta/llama-3.1-8b-instruct-fast",
+  "@cf/meta/llama-3.1-8b-instruct",
+  "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "@cf/google/gemma-3-12b-it",
+];
+
+function textFrom(out) {
+  if (!out) return "";
+  if (typeof out === "string") return out;
+  if (typeof out.response === "string") return out.response;
+  if (out.response && typeof out.response === "object") return JSON.stringify(out.response);
+  const c = out.choices && out.choices[0];
+  if (c && c.message && typeof c.message.content === "string") return c.message.content;
+  if (out.result) return textFrom(out.result);
+  return "";
+}
 
 const SYSTEM = `You are Lock In's study tutor for a college student-athlete.
 - When course material excerpts are given, base your answer on them and mention the file and page you used, like (Notes.pdf, p. 3).
@@ -39,18 +57,21 @@ async function tutor(request, env) {
     ? `Course material excerpts:\n${material}\n\n`
     : "The student hasn't uploaded any course material.\n\n") + `Student's question: ${question}`;
 
-  try {
-    const out = await env.AI.run(MODEL, {
-      messages: [{ role: "system", content: SYSTEM }, ...history, { role: "user", content: prompt }],
-      max_tokens: 600,
-      temperature: 0.3,
-    });
-    const answer = String((out && out.response) || "").trim();
-    if (!answer) return json({ error: "The tutor didn't have an answer. Try rewording the question." }, 502);
-    return json({ answer });
-  } catch (e) {
-    return json({ error: "The tutor is busy right now. Try again in a minute." }, 502);
+  const messages = [{ role: "system", content: SYSTEM }, ...history, { role: "user", content: prompt }];
+  const problems = [];
+  for (const model of MODELS) {
+    try {
+      const out = await env.AI.run(model, { messages, max_tokens: 600, temperature: 0.3 });
+      const answer = textFrom(out).trim();
+      if (answer) return json({ answer, model });
+      problems.push(model.split("/").pop() + ": empty answer");
+    } catch (e) {
+      problems.push(model.split("/").pop() + ": " + String((e && e.message) || e).slice(0, 160));
+    }
   }
+  return json({
+    error: "The tutor couldn't get an answer from Cloudflare AI. Details: " + problems.join(" | "),
+  }, 502);
 }
 
 export default {
