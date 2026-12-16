@@ -164,7 +164,6 @@
   function start() {
     if (state.active || state.pending) return;
     $("timer-msg").textContent = "";
-    hideMotivation();
     primeAudio();
     state.active = { start: Date.now(), acked: 0, pushups: 0 };
     paintControls();
@@ -239,75 +238,12 @@
       distraction: chosen, note: $("note").value.trim().slice(0, 140),
       pushups: state.pending.pushups || 0
     });
-    var saved = state.sessions[state.sessions.length - 1];
     state.pending = null;
     chosen = null;
     saveWithNotice();
     paintControls();
     renderDashboard();
-    showMotivation(saved);
   }
-
-  // ---------- Motivation after a session ----------
-  var LINES = {
-    TikTok: [
-      "TikTok will still be there after you finish. Your grades won't wait. Next session, phone face down.",
-      "The scroll is built to pull you in. Beat it the way you'd beat a defender: get there first. Open your notes before the app.",
-      "One less video next time is one more page done. Small wins add up like reps."
-    ],
-    Instagram: [
-      "Instagram can wait until the work is done. Treat it like a cooldown, not a warmup.",
-      "Every check of the feed resets your focus. Next session, try to go one break longer before you look.",
-      "You wouldn't check your phone in the middle of a game. Treat study time the same way."
-    ],
-    Texts: [
-      "Texts can wait 20 minutes. Put your phone on Do Not Disturb before you hit Start next time.",
-      "Your friends will still be there. Batch your replies on your pushup breaks.",
-      "Tell people you're locked in. Most texts don't need an answer right now."
-    ],
-    Tired: [
-      "Being tired is real. Drink water, get some air, and come back for a short session. Even 15 minutes counts.",
-      "Recovery matters off the field too. Get good sleep tonight and hit it fresh tomorrow.",
-      "Tired brains still learn. Do the easy review stuff now and save the hard problems for when you're fresh."
-    ],
-    Nothing: [
-      "Zero distractions. That's what locked in looks like. Keep stacking sessions like this.",
-      "Clean session. Champions are built in the boring reps, and you just put one in.",
-      "No distractions logged. Do that again tomorrow and it becomes a habit."
-    ],
-    Other: [
-      "Whatever pulled you away, you still showed up and put time in. Next session, plan for it ahead of time.",
-      "Notice what broke your focus and set it up so it can't happen next time.",
-      "Every session teaches you something. Use this one to make the next one better."
-    ]
-  };
-  var EMOJI = { TikTok: "📵", Instagram: "📵", Texts: "🔕", Tired: "😴", Nothing: "🔥", Other: "💡" };
-
-  function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
-
-  function showMotivation(session) {
-    var min = Math.floor(session.seconds / 60);
-    var todayMin = Math.floor((secondsByDay()[dayKey(Date.now())] || 0) / 60);
-    var left = state.goal - todayMin;
-    var title;
-    if (session.distraction === "Nothing") title = "Locked in!";
-    else if (min >= 45) title = "Big session";
-    else if (min >= 20) title = "Solid work";
-    else title = "Every minute counts";
-
-    $("motivate-emoji").textContent = EMOJI[session.distraction] || "💪";
-    $("motivate-title").textContent = title;
-    $("motivate-text").textContent = "You studied " + min + " minute" + (min === 1 ? "" : "s") +
-      (session.pushups ? " and did " + session.pushups + " pushups" : "") + ". " +
-      pick(LINES[session.distraction] || LINES.Other);
-    $("motivate-goal").textContent = left > 0
-      ? left + " more minute" + (left === 1 ? "" : "s") + " to hit today's goal."
-      : "You hit today's goal of " + state.goal + " minutes. Keep the streak going tomorrow.";
-    $("motivate").classList.remove("hidden");
-    $("motivate").scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }
-
-  function hideMotivation() { $("motivate").classList.add("hidden"); }
 
   // ---------- Dashboard ----------
   function renderDashboard() {
@@ -434,7 +370,6 @@
     $("toggle").addEventListener("click", function () { state.active ? stop() : start(); });
     $("save").addEventListener("click", saveSession);
     $("reset-timer").addEventListener("click", resetTimer);
-    $("motivate-ok").addEventListener("click", hideMotivation);
     $("goal").addEventListener("change", onGoal);
     $("goal").addEventListener("input", onGoal);
     $("export").addEventListener("click", exportCsv);
