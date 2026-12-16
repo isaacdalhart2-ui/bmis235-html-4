@@ -5,8 +5,12 @@
   var KEY = "lockin-checkin-v1";
   var DISTRACTIONS = ["TikTok", "Instagram", "Texts", "Tired", "Nothing", "Other"];
   var DEFAULT_GOAL = 60;
+  // Pushup break every 20 minutes of a session. Add ?demo to the URL for every 30 seconds (for the presentation).
+  var DEMO = /[?&]demo\b/.test(location.search);
+  var PUSHUP_EVERY = DEMO ? 30 : 20 * 60;
+  var PUSHUPS_PER_SET = 5;
 
-  // state: goal (min), sessions [], active {start} or null, pending {start,end,seconds} or null
+  // state: goal (min), sessions [], active {start, acked, pushups} or null, pending {start,end,seconds,pushups} or null
   var state = { goal: DEFAULT_GOAL, sessions: [], active: null, pending: null };
   var storageOk = true;
   var tick = null;
@@ -31,13 +35,23 @@
           return {
             start: s.start, end: s.end, seconds: s.seconds,
             distraction: DISTRACTIONS.indexOf(s.distraction) >= 0 ? s.distraction : "Other",
-            note: typeof s.note === "string" ? s.note.slice(0, 140) : ""
+            note: typeof s.note === "string" ? s.note.slice(0, 140) : "",
+            pushups: isNum(s.pushups) && s.pushups >= 0 ? Math.round(s.pushups) : 0
           };
         });
       }
-      if (d.active && isNum(d.active.start)) state.active = { start: d.active.start };
+      if (d.active && isNum(d.active.start)) {
+        state.active = {
+          start: d.active.start,
+          acked: isNum(d.active.acked) ? d.active.acked : 0,
+          pushups: isNum(d.active.pushups) ? d.active.pushups : 0
+        };
+      }
       if (d.pending && isNum(d.pending.start) && isNum(d.pending.end) && isNum(d.pending.seconds)) {
-        state.pending = { start: d.pending.start, end: d.pending.end, seconds: d.pending.seconds };
+        state.pending = {
+          start: d.pending.start, end: d.pending.end, seconds: d.pending.seconds,
+          pushups: isNum(d.pending.pushups) ? d.pending.pushups : 0
+        };
       }
     } catch (e) { /* corrupt data: start fresh, leave the stored value alone until next save */ }
   }
@@ -77,7 +91,54 @@
   }
 
   function paintTimer() {
-    if (state.active) $("timer").textContent = fmt((Date.now() - state.active.start) / 1000);
+    if (!state.active) return;
+    var elapsed = (Date.now() - state.active.start) / 1000;
+    $("timer").textContent = fmt(elapsed);
+    var due = Math.floor(elapsed / PUSHUP_EVERY);
+    if (due > state.active.acked && $("pushup-modal").classList.contains("hidden")) openPushups();
+    var left = PUSHUP_EVERY - (elapsed % PUSHUP_EVERY);
+    $("pushup-next").textContent = "Next pushup break in " + fmt(left);
+  }
+
+  // ---------- Pushup breaks ----------
+  var audio = null;
+  function primeAudio() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC && !audio) audio = new AC();
+      if (audio && audio.state === "suspended") audio.resume();
+    } catch (e) { audio = null; }
+  }
+  function beep() {
+    try {
+      if (!audio) return;
+      [0, 0.25].forEach(function (t) {
+        var o = audio.createOscillator(), g = audio.createGain();
+        o.frequency.value = 880; g.gain.value = 0.15;
+        o.connect(g); g.connect(audio.destination);
+        o.start(audio.currentTime + t); o.stop(audio.currentTime + t + 0.15);
+      });
+    } catch (e) { /* sound is a bonus */ }
+  }
+  function openPushups() {
+    $("pushup-modal").classList.remove("hidden");
+    beep();
+    try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+    $("pushup-done").focus();
+  }
+  function closePushups(did) {
+    if (state.active) {
+      var elapsed = (Date.now() - state.active.start) / 1000;
+      state.active.acked = Math.floor(elapsed / PUSHUP_EVERY);
+      if (did) state.active.pushups += PUSHUPS_PER_SET;
+      saveWithNotice();
+    }
+    $("pushup-modal").classList.add("hidden");
+    paintPushupCount();
+  }
+  function paintPushupCount() {
+    var n = state.active ? state.active.pushups : 0;
+    $("pushup-session").textContent = state.active ? ("Pushups this session: " + n) : "";
   }
 
   function paintControls() {
@@ -89,6 +150,8 @@
     btn.disabled = asking;
     btn.style.opacity = asking ? ".5" : "";
     if (!running) $("timer").textContent = asking ? fmt(state.pending.seconds) : "00:00";
+    if (!running) { $("pushup-next").textContent = "Every " + (DEMO ? "30 seconds (demo)" : "20 minutes") + " you'll get a 5-pushup break."; $("pushup-modal").classList.add("hidden"); }
+    paintPushupCount();
     $("why-card").classList.toggle("hidden", !asking);
     if (asking) {
       $("why-summary").textContent = "You studied for " + fmt(state.pending.seconds) + ".";
@@ -99,7 +162,8 @@
 
   function start() {
     if (state.active || state.pending) return;
-    state.active = { start: Date.now() };
+    primeAudio();
+    state.active = { start: Date.now(), acked: 0, pushups: 0 };
     paintControls();
     saveWithNotice();
   }
@@ -109,7 +173,8 @@
     var end = Date.now();
     state.pending = {
       start: state.active.start, end: end,
-      seconds: Math.max(0, Math.round((end - state.active.start) / 1000))
+      seconds: Math.max(0, Math.round((end - state.active.start) / 1000)),
+      pushups: state.active.pushups || 0
     };
     state.active = null;
     chosen = null;
@@ -152,7 +217,8 @@
     if (!state.pending || !chosen) return;
     state.sessions.push({
       start: state.pending.start, end: state.pending.end, seconds: state.pending.seconds,
-      distraction: chosen, note: $("note").value.trim().slice(0, 140)
+      distraction: chosen, note: $("note").value.trim().slice(0, 140),
+      pushups: state.pending.pushups || 0
     });
     state.pending = null;
     chosen = null;
@@ -218,6 +284,10 @@
     var top = null;
     Object.keys(counts).forEach(function (k) { if (!top || counts[k] > counts[top]) top = k; });
     $("top-distraction").textContent = top ? top + " (" + counts[top] + ")" : "None yet";
+
+    var weekPushups = 0;
+    state.sessions.forEach(function (s) { if (s.start >= cutoff.getTime()) weekPushups += s.pushups || 0; });
+    $("week-pushups").textContent = weekPushups;
   }
 
   // ---------- Goal ----------
@@ -239,14 +309,14 @@
   function exportCsv() {
     var msg = $("data-msg");
     if (!state.sessions.length) { msg.textContent = "No sessions to export yet."; return; }
-    var rows = [["date", "start_time", "end_time", "minutes", "distraction", "note", "daily_goal_minutes"]];
+    var rows = [["date", "start_time", "end_time", "minutes", "distraction", "note", "pushups", "daily_goal_minutes"]];
     state.sessions.forEach(function (s) {
       var st = new Date(s.start), en = new Date(s.end);
       rows.push([
         dayKey(s.start),
         pad(st.getHours()) + ":" + pad(st.getMinutes()),
         pad(en.getHours()) + ":" + pad(en.getMinutes()),
-        (s.seconds / 60).toFixed(1), s.distraction, s.note, state.goal
+        (s.seconds / 60).toFixed(1), s.distraction, s.note, s.pushups || 0, state.goal
       ]);
     });
     var csv = "﻿" + rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n") + "\r\n";
@@ -285,6 +355,9 @@
     $("goal").addEventListener("input", onGoal);
     $("export").addEventListener("click", exportCsv);
     $("reset").addEventListener("click", resetAll);
+    $("pushup-done").addEventListener("click", function () { closePushups(true); });
+    $("pushup-skip").addEventListener("click", function () { closePushups(false); });
+    document.addEventListener("pointerdown", primeAudio, { once: true });
     paintChips();
     paintControls();
     renderDashboard();

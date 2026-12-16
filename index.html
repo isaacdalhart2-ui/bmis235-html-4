@@ -46,7 +46,10 @@
       <div class="card" id="timer-card">
         <div class="timer" id="timer" role="timer" aria-live="off">00:00</div>
         <button type="button" class="btn go" id="toggle">Start</button>
+        <p class="pushup-line" id="pushup-next"></p>
+        <p class="pushup-line strong" id="pushup-session" aria-live="polite"></p>
         <p class="msg" id="timer-msg" aria-live="polite"></p>
+        <a class="btn ghost tutor-jump" href="#tutor">Stuck? Ask the AI tutor ↓</a>
       </div>
 
       <!-- What pulled you away? -->
@@ -60,6 +63,28 @@
           <button type="button" class="btn" id="save" disabled>Save session</button>
         </div>
         <p class="msg" id="why-msg" aria-live="polite">Pick one to save.</p>
+      </div>
+
+      <!-- AI tutor -->
+      <div class="card" id="tutor" aria-labelledby="tutor-h">
+        <h3 id="tutor-h">AI study tutor</h3>
+        <p class="note" style="margin-top:0">Upload your class notes, slides or study guide as a PDF, then ask anything. The tutor answers from your material and tells you which page it used.</p>
+        <label class="btn ghost file-btn">Upload PDF
+          <input type="file" id="pdf" accept="application/pdf,.pdf" multiple>
+        </label>
+        <p class="note" id="docs-empty">No material yet. You can still ask general questions.</p>
+        <ul class="docs" id="docs" aria-label="Uploaded material"></ul>
+        <p class="msg" id="pdf-msg" aria-live="polite"></p>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <form id="ask" class="ask">
+          <label for="q">Ask a question</label>
+          <textarea id="q" rows="2" maxlength="600" placeholder="e.g. Explain what a for loop does, using my notes"></textarea>
+          <div class="stack" style="margin-top:.6rem">
+            <button type="submit" class="btn" id="ask-btn">Ask the tutor</button>
+            <button type="button" class="link-btn" id="clear-chat">Clear chat</button>
+          </div>
+        </form>
+        <p class="note">Your PDFs stay on this device. Only the parts that match your question are sent to the tutor.</p>
       </div>
 
       <!-- Goal -->
@@ -77,6 +102,7 @@
         <div class="stats" style="margin-top:.9rem">
           <div class="stat"><div class="num" id="streak">0</div><div class="lbl">Day streak (hit goal)</div></div>
           <div class="stat"><div class="num" id="top-distraction">None yet</div><div class="lbl">Top distraction this week</div></div>
+          <div class="stat wide"><div class="num" id="week-pushups">0</div><div class="lbl">Pushups this week</div></div>
         </div>
 
         <h3 style="margin-top:1.1rem">Last 7 days (minutes)</h3>
@@ -112,6 +138,20 @@
     <p>Isaac Dalhart</p>
   </footer>
 
+  <!-- Pushup break -->
+  <div class="modal hidden" id="pushup-modal" role="dialog" aria-modal="true" aria-labelledby="pushup-h">
+    <div class="modal-box">
+      <div class="modal-emoji" aria-hidden="true">💪</div>
+      <h3 id="pushup-h">Pushup break!</h3>
+      <p>Drop and do <strong>5 pushups</strong>, then get back to work. Your timer is still running.</p>
+      <div class="stack">
+        <button type="button" class="btn go" id="pushup-done">Done: 5 pushups</button>
+        <button type="button" class="link-btn" id="pushup-skip">Skip this one</button>
+      </div>
+    </div>
+  </div>
+
   <script src="js/checkin.js"></script>
+  <script src="js/tutor.js"></script>
 </body>
 </html>

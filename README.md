@@ -31,4 +31,12 @@ Open the live site on your phone (link above). Everything is on the home page.
 5. **Send me your results.** Tap **Export my data** to download a CSV of every session (`lock-in-study-sessions.csv`) and send it to me.
 6. **Start over.** **Reset data** deletes all sessions and resets the goal to 60, after asking you to confirm.
 
+## Pushup breaks
+Every 20 minutes of a running session, a popup asks for 5 pushups. Tap **Done** (counts toward "Pushups this week" and the CSV) or **Skip**. For a quick demo, open the site with `?demo` at the end of the link and breaks come every 30 seconds.
+
+## AI study tutor
+Upload class notes, slides or a study guide as a PDF, then ask questions. PDFs are read in the browser with pdf.js and stay on the device; only the parts that match a question are sent to `/api/tutor`.
+
+How it runs: `worker/index.js` is a Cloudflare Worker that serves the site and answers `/api/tutor` with Cloudflare Workers AI (`@cf/meta/llama-3.1-8b-instruct`). The AI binding is set in `wrangler.jsonc`, so there is no API key anywhere in the code. `.assetsignore` keeps the worker code and build scripts from being served as public files.
+
 Notes: data is stored only in your browser on that device, so a different phone or browser starts empty, and clearing site data erases it. The tool is plain HTML, CSS and JS (`index.html`, `checkin.css`, `js/checkin.js`) with no build step or libraries. The other pages (`focus-session.html`, `cs-quiz.html`, `movement-breaks.html`, `progress-log.html`) are from earlier versions and are no longer linked from the home page.

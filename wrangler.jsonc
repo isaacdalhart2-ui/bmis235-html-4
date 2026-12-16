@@ -1,0 +1,13 @@
+{
+  // Cloudflare Worker for the Lock In site: static files plus the AI tutor endpoint.
+  "name": "bmis235-html-4",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "ai": {
+    "binding": "AI"
+  }
+}
